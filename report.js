@@ -11,7 +11,28 @@
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
   function st() { try { return window.__mz && window.__mz.get ? window.__mz.get() : null; } catch (e) { return null; } }
-  function money(n) { return (Math.round(Number(n) || 0)).toLocaleString('en-US'); }
+  function money(n) { return (Math.round(num(n))).toLocaleString('en-US'); }
+  // نفس قراءة الأرقام اللي في app.js: فاصلة أو مسافة أو جنيه في النص ما تبوّظش المجموع
+  function num(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    if (v === null || v === undefined || v === '') return 0;
+    var s = String(v)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 1632); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 1776); })
+      .replace(/[^\d.,\-]/g, '');
+    if (!s) return 0;
+    var neg = s.charAt(0) === '-';
+    s = s.replace(/-/g, '');
+    if (s.indexOf('.') >= 0 && s.indexOf(',') >= 0) s = s.replace(/,/g, '');
+    else if (s.indexOf(',') >= 0) {
+      var q = s.split(',');
+      if (q.length === 2 && q[1].length <= 2) s = q[0] + '.' + q[1];
+      else s = s.replace(/,/g, '');
+    }
+    var x = parseFloat(s);
+    if (!isFinite(x)) return 0;
+    return neg ? -x : x;
+  }
   function q(sel, root) { return (root || document).querySelector(sel); }
 
   function label(key) {
@@ -36,13 +57,13 @@
     var fixed = b.fixed || [], spend = b.spend || [];
     var bills = 0, paid = 0;
     fixed.forEach(function (f) {
-      var a = Number(f.amount) || 0;
+      var a = num(f.amount);
       bills += a;
       if (f.paid && f.paidIn === key) paid += a;
     });
     var spent = 0, byCat = {};
     spend.forEach(function (x) {
-      var a = Number(x.amount) || 0;
+      var a = num(x.amount);
       spent += a;
       byCat[x.cat] = (byCat[x.cat] || 0) + a;
     });

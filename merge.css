@@ -1026,6 +1026,10 @@ html.mz-hide-income .bud-amount:has(> input[aria-label="الدخل الشهري"
    ====================================================================== */
 
 /* ---- 1) الأرقام والنسب: عزل الاتجاه عشان تظهر 9% مش %9 ---- */
+/* النسبة اللي فيها كسر (28.28) كانت بتتقص عند علامة النسبة */
+main .bud-cat-row .bud-pct-input {
+  width: 58px;
+}
 main .bud-pct {
   direction: ltr;
   unicode-bidi: isolate;
@@ -1130,4 +1134,30 @@ main .bud-empty {
   main .bud-empty {
     border-color: rgba(246, 239, 221, 0.32);
   }
+}
+
+/* ---- معنى خانة النسبة على كل تليفون ---- */
+.mz-col-label {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: rgba(20, 26, 34, 0.55);
+  text-align: start;
+}
+.mz-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 3.2em;
+  font-family: "Tajawal", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(20, 26, 34, 0.75);
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  .mz-col-label { color: rgba(246, 239, 221, 0.55); }
+  .mz-share { color: rgba(246, 239, 221, 0.8); }
 }

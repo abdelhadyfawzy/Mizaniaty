@@ -176,8 +176,14 @@
     } else if (h) h.parentNode.removeChild(h);
   }
 
+  var labelTries = 0;
   function refresh() {
     keepLocalEyes();
+    // الصفوف بتترسم بعد أول نداء، فبنعيد مرة أو مرتين لحد ما التسمية تلاقي مكانها
+    if (labelTries < 3 && !q('.mz-col-label')) {
+      labelTries++;
+      setTimeout(function () { try { refresh(); } catch (e) { } }, 450);
+    }
     var s = state();
     if (!s) return;
     var isAdmin = admin();
@@ -199,6 +205,8 @@
       var gls = goalRows(), gIds = idsOf(s.goals);
       gls.forEach(function (r, i) { if (gIds[i]) ensureEye(r, 'goals', gIds[i], (h.goals || {})[gIds[i]]); });
       uncoverAll();
+      qa('.mz-share').forEach(function (x) { x.parentNode && x.parentNode.removeChild(x); });
+      columnLabel('\u0627\u0644\u0646\u0633\u0628\u0629 \u062F\u064A \u0646\u0633\u0628\u0629 \u0645\u0646 \u0627\u0644\u062F\u062E\u0644 \u0628\u0639\u062F \u0627\u0644\u062B\u0627\u0628\u062A');
       hint(true);
       return;
     }
@@ -214,8 +222,45 @@
     try { stat = (S() && S().status) ? S().status() : null; } catch (e) { stat = null; }
     var inRoom = !!(stat && (stat.room || stat.secret));
     var strip = !!raw && inRoom;
-    if (!strip) { uncoverAll(); hint(false); }
+    if (!strip) { uncoverAll(); hint(false); columnLabel('\u0627\u0644\u0646\u0633\u0628\u0629 \u062F\u064A \u0646\u0633\u0628\u0629 \u0645\u0646 \u0627\u0644\u062F\u062E\u0644 \u0628\u0639\u062F \u0627\u0644\u062B\u0627\u0628\u062A'); }
     applyMask(h, strip ? true : incomeH, b, s, strip);
+    if (inRoom) { catShare(); columnLabel('\u0627\u0644\u0646\u0633\u0628\u0629 \u062F\u064A \u0627\u0644\u0644\u064A \u0627\u062A\u0635\u0631\u0641 \u0645\u0646 \u0645\u0628\u0644\u063A \u0627\u0644\u0628\u0646\u062F'); }
+  }
+
+  // التليفون التاني: النسبة اللي في خانة البند معناها "صرفت كام من مبلغ البند"،
+  // مش نسبة من الدخل. النسبة من الدخل مابتخرجش من الجهاز أصلاً.
+  function nz(v) {
+    var t = String(v == null ? '' : v).replace(/[^\d.\-]/g, '');
+    var n = parseFloat(t);
+    return isFinite(n) ? n : 0;
+  }
+
+  function catShare() {
+    qa('li.bud-cat-row').forEach(function (r) {
+      var amount = nz(r.getAttribute('data-amount'));
+      var spent = nz(r.getAttribute('data-spent'));
+      var cell = q('.bud-pct', r);
+      if (!cell) return;
+      var inp = q('input.bud-pct-input', cell);
+      if (inp) inp.classList.add('mz-vis-gone');
+      var unit = q('.bud-unit', cell);
+      if (unit) unit.classList.add('mz-vis-gone');
+      var out = q('.mz-share', cell);
+      if (!out) { out = document.createElement('span'); out.className = 'mz-share'; cell.appendChild(out); }
+      out.textContent = amount > 0 ? (Math.round(spent * 100 / amount) + '%') : '\u2014';
+      out.setAttribute('title', amount > 0 ? '\u0627\u0644\u0644\u064A \u0627\u062A\u0635\u0631\u0641 \u0645\u0646 \u0645\u0628\u0644\u063A \u0627\u0644\u0628\u0646\u062F' : '\u0645\u0641\u064A\u0634 \u0645\u0628\u0644\u063A \u0645\u062D\u062F\u062F \u0644\u0644\u0628\u0646\u062F');
+    });
+  }
+
+  // سطر واحد فوق البنود يقول النسبة معناها إيه على التليفون ده
+  function columnLabel(text) {
+    var first = q('li.bud-cat-row');
+    if (!first) return;
+    var rows = first.closest('.bud-rows');
+    if (!rows || !rows.parentNode) return;
+    var el = q('.mz-col-label', rows.parentNode);
+    if (!el) { el = document.createElement('p'); el.className = 'mz-col-label'; rows.parentNode.insertBefore(el, rows); }
+    if (el.textContent !== text) el.textContent = text;
   }
 
   function uncoverAll() {
@@ -257,7 +302,7 @@
 
     // بنود التقسيمة
     cats.forEach(function (r, i) {
-      var id = cIds[i], on = incomeH || !!(id && (h.cats || {})[id]);
+      var id = cIds[i], on = !!(id && (h.cats || {})[id]);
       coverInput(q('input.bud-amount-input', r), on);
       // مفيش مبلغ على التليفون ده: الخانة بتفضل فاضية بدل ما تبان صفر
       if (on) {

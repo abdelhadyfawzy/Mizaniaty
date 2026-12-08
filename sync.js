@@ -141,10 +141,12 @@
     (out.months || []).forEach(function (m) {
       var b = (m && m.budget) || {};
       delete b.income;
+      // البنود بتخرج بمبلغها وبس. النسبة من الدخل مابتخرجش خالص:
+      // مبلغ بند واحد ÷ نسبته = الدخل كله، فالاتنين مع بعض مش سر.
       (b.cats || []).forEach(function (c) {
-        c.pct = Number(c.pct) || 0;
-        c.source = 'pct';
-        delete c.amount;
+        c.amount = Number(c.amount) || 0;
+        c.source = 'amount';
+        delete c.pct;
       });
       (b.savings || []).forEach(function (s) {
         s.pct = Number(s.pct) || 0;
@@ -172,6 +174,16 @@
         var lc = null;
         (lb.cats || []).forEach(function (x) { if (x && x.id === c.id) lc = x; });
         if (!lc) return;
+        // البنود بقت بتمشي بمبلغها مش بنسبتها. الغرفة بترجّع مبلغ وبس من غير نسبة،
+        // فلو المبلغ زي اللي عنده بالظبط يبقى مفيش حاجة اتغيرت: بند الأدمن يفضل زي ما هو
+        // بنسبته ومبلغه. لو المبلغ اتغير فعلاً (حد عدّل من التليفون التاني) المبلغ الجديد هو اللي يمشي.
+        if (c.pct === undefined || c.pct === null) {
+          var lAmt = Number(lc.amount) || 0;
+          var cAmt = Number(c.amount) || 0;
+          if (lc.pct != null && cAmt === lAmt) { c.pct = Number(lc.pct); c.amount = lc.amount; c.source = lc.source || 'pct'; }
+          else if (c.amount == null && lc.amount != null) { c.amount = lc.amount; c.source = lc.source || 'amount'; }
+          return;
+        }
         if (Number(c.pct) === Number(lc.pct) && lc.amount != null) { c.amount = lc.amount; c.source = lc.source || 'amount'; }
         else { c.pct = Number(c.pct) || 0; c.source = 'pct'; delete c.amount; }
       });
