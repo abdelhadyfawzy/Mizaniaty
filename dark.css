@@ -1,0 +1,639 @@
+/* ==========================================================================
+   أول الشهر — dark.css — الوضع الليلي
+   نسخة غامقة من نفس الهوية، مش عكس ألوان: أرضية رملية غامقة، كروت أغمق،
+   حبر كريمي، نفس الأزرق السايل. كل القواعد هنا جوه @media (prefers-color-scheme: dark)
+   فمابتلمسش الوضع الفاتح. لو ضفت لون جديد في theme.css، ضيف نظيره هنا.
+   ========================================================================== */
+/* أول الشهر — الوضع الليلي: نسخة غامقة من نفس الهوية
+   أرضية رملية غامقة، كروت أغمق، حبر كريمي، نفس الأزرق السايل، نفس حدود الحبر */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background: #14110e !important;
+  }
+  body {
+    background-image: none !important;
+  }
+
+  main.file-card {
+    --bud-accent: #2447d6;
+    --bud-accent-soft: #1b2450;
+    --bud-ink: #f3ebd8;
+    --bud-ink-2: rgba(243, 235, 216, 0.68);
+    --bud-ink-3: rgba(243, 235, 216, 0.48);
+    --bud-surface: #241f1b;
+    --bud-surface-2: #1c1815;
+    --bud-line: rgba(243, 235, 216, 0.16);
+    --bud-green: #4fd48c;
+    --bud-green-soft: #12291b;
+    --bud-amber: #e2a93e;
+    --bud-amber-soft: #2a2114;
+    --bud-red: #ff8a73;
+    --bud-red-soft: #2b1512;
+    --bud-shadow: none;
+    --bud-shadow-lift: none;
+    --ds-ink: #f3ebd8;
+    --ds-ink-2: rgba(243, 235, 216, 0.68);
+    --ds-ink-3: rgba(243, 235, 216, 0.48);
+    --ds-page: #14110e;
+    background: #1c1815;
+    color: #f3ebd8;
+  }
+
+  /* ---------- النصوص ---------- */
+  main .file-title,
+  main .file-group-heading,
+  main .bud-title,
+  main .bud-value,
+  main .bud-total-row b,
+  main .bud-spend-sum bdi,
+  main .bud-entries b,
+  main .hn,
+  main .hn2,
+  main .sph-name,
+  main .sph-amt,
+  main .mz-goal-name,
+  main .mz-goal-nums b,
+  main .mz-goal-left b {
+    color: #f3ebd8;
+  }
+
+  main .bud-value {
+    color: #8ca5ff;
+  }
+  main .bud-big b {
+    color: #8ca5ff;
+  }
+
+  main .file-intro,
+  main .file-caption,
+  main .file-closing,
+  main .bud-detail,
+  main .bud-unit,
+  main .hl,
+  main .hnote,
+  main .hero-meta,
+  main .sph-meta,
+  main .sph-editlabel,
+  main .sph-edit .bud-unit,
+  main .sph-edit .bud-detail,
+  main .bud-spend-sum,
+  main .bud-total-row,
+  main .bud-split-state,
+  main .mz-goal-cap,
+  main .mz-goal-left,
+  main .mz-goal-save-label,
+  main .mz-goal-unit,
+  main .mz-goal-nums {
+    color: rgba(243, 235, 216, 0.66);
+  }
+
+  main .bud-row[data-done] .bud-title,
+  main .bud-row[data-done] .bud-input {
+    color: rgba(243, 235, 216, 0.4);
+  }
+  main .bud-row[data-done] .bud-detail {
+    opacity: 0.5;
+  }
+
+  /* ---------- الأسطح والحدود ---------- */
+  main .file-fact {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.34);
+    color: #f3ebd8;
+  }
+  main .bud-rows {
+    border-color: transparent;
+  }
+  main .bud-row {
+    border-top-color: rgba(243, 235, 216, 0.12);
+  }
+  main .bud-input {
+    color: #f3ebd8;
+    border-bottom-color: rgba(243, 235, 216, 0.3);
+  }
+  main .bud-input:focus {
+    border-bottom-color: #8ca5ff;
+  }
+  main .bud-input::placeholder {
+    color: rgba(243, 235, 216, 0.36);
+  }
+
+  main .bud-tick .bud-mark {
+    border-color: rgba(243, 235, 216, 0.42);
+    background: #241f1b;
+    color: #241f1b;
+  }
+  main .bud-tick[aria-pressed="true"] .bud-mark {
+    background: #4fd48c;
+    border-color: #4fd48c;
+    color: #0e1f16;
+    box-shadow: none;
+  }
+
+  main .bud-total {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.22);
+  }
+  main .bud-total-row.bud-big {
+    border-top-color: rgba(243, 235, 216, 0.22);
+  }
+  main .bud-key {
+    color: #6fe0a2;
+    border-inline-start-color: #4fd48c;
+  }
+
+  main .bud-daily {
+    background: #12291b;
+    border-color: rgba(243, 235, 216, 0.22);
+    color: #8fe3b0;
+  }
+  main .bud-daily b {
+    color: #a6efc3;
+  }
+  main .bud-daily span {
+    color: rgba(166, 239, 195, 0.72);
+  }
+  main .bud-daily[data-state="over"] {
+    background: #2b1512;
+    border-color: rgba(255, 138, 115, 0.45);
+    color: #ffb0a0;
+  }
+  main .bud-daily[data-state="over"] b {
+    color: #ffc7ba;
+  }
+
+  main .bud-chip,
+  main .bud-spend-btn {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.28);
+    color: #f3ebd8;
+  }
+  main .bud-spend-btn:active {
+    background: #f3ebd8;
+    color: #14110e;
+  }
+
+  main .bud-bar {
+    background: rgba(243, 235, 216, 0.16);
+    border-color: transparent;
+  }
+  main .bud-spend {
+    border-top-color: rgba(243, 235, 216, 0.12);
+  }
+  main .bud-spend + .bud-spend {
+    border-top-color: transparent;
+  }
+  main .bud-spend[data-state="ok"] .bud-spend-sum bdi:last-of-type {
+    color: #6fe0a2;
+  }
+  main .bud-spend[data-state="warn"] .bud-spend-sum bdi:last-of-type {
+    color: #e2a93e;
+  }
+  main .bud-spend[data-state="over"] .bud-spend-sum bdi:last-of-type {
+    color: #ff8a73;
+  }
+
+  main .bud-spend-panel {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.18);
+  }
+  main .bud-spend-panel .bud-add {
+    border-color: rgba(243, 235, 216, 0.18);
+  }
+  main .bud-entries li {
+    border-top-color: rgba(243, 235, 216, 0.1);
+    color: rgba(243, 235, 216, 0.72);
+  }
+  main .bud-entry-del {
+    color: rgba(243, 235, 216, 0.34);
+  }
+
+  main .bud-empty {
+    border-color: rgba(243, 235, 216, 0.26);
+    background: transparent;
+    color: rgba(243, 235, 216, 0.5);
+  }
+  main .bud-error {
+    color: #ff8a73;
+  }
+
+  main .bud-add {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.3);
+  }
+  main .bud-add .bud-input {
+    background: transparent;
+    border-bottom-color: rgba(243, 235, 216, 0.2);
+    color: #f3ebd8;
+  }
+  main .bud-add .bud-input::placeholder {
+    color: rgba(243, 235, 216, 0.34);
+  }
+  main .bud-add .bud-input:focus {
+    border-bottom-color: #8ca5ff;
+  }
+
+  /* أزرار الأساس: الحبر بقى كريمي */
+  main .bud-add .bud-add-go,
+  main .bud-add-go:not(:disabled) {
+    background: #f3ebd8 !important;
+    border-color: #f3ebd8 !important;
+    color: #14110e !important;
+  }
+  main .bud-add .bud-add-go:disabled,
+  main .bud-add-go:disabled {
+    background: #241f1b !important;
+    border-color: rgba(243, 235, 216, 0.14) !important;
+    color: rgba(243, 235, 216, 0.3) !important;
+  }
+  main .bud-save {
+    background: #f3ebd8 !important;
+    border-color: #f3ebd8 !important;
+    color: #14110e !important;
+  }
+  main .bud-reset {
+    background: transparent !important;
+    border-color: rgba(243, 235, 216, 0.3) !important;
+    color: #f3ebd8 !important;
+  }
+  main .bud-fab {
+    background: #2447d6;
+    border-color: rgba(243, 235, 216, 0.3);
+    color: #ffffff;
+  }
+  main .bud-saved .bud-link {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.18);
+    color: rgba(243, 235, 216, 0.6);
+  }
+  main .bud-store,
+  main .bud-store[data-usable],
+  main.file-card .bud-store,
+  main.file-card .bud-store[data-usable] {
+    background: #241f1b;
+    color: #f3ebd8;
+  }
+
+  /* ---------- شريط الشهور ---------- */
+  main .bud-months {
+    background: #1c1815;
+  }
+  main .bud-months .bud-month {
+    border-color: rgba(243, 235, 216, 0.3);
+    background: transparent;
+    color: rgba(243, 235, 216, 0.66);
+  }
+  main .bud-months .bud-month[aria-selected="true"] {
+    background: #f3ebd8;
+    border-color: #f3ebd8;
+    color: #14110e;
+  }
+  main .bud-months .bud-month:focus-visible {
+    outline-color: #8ca5ff;
+  }
+  main .bud-months .bud-month-add {
+    color: #f3ebd8;
+  }
+  .sph-tab {
+    border-color: rgba(243, 235, 216, 0.3);
+    color: rgba(243, 235, 216, 0.62);
+  }
+  .sph-tab.is-on {
+    background: #f3ebd8;
+    border-color: #f3ebd8;
+    color: #14110e;
+  }
+
+  /* ---------- الهيرو ---------- */
+  main .sph-hero {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.24);
+  }
+  .hero-meta {
+    border-top-color: rgba(243, 235, 216, 0.14);
+  }
+
+  /* ---------- الكرات ---------- */
+  main .sph {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.3);
+  }
+  main .sph-empty {
+    fill: #241f1b;
+  }
+  .sph-pct.dark {
+    color: rgba(243, 235, 216, 0.66);
+  }
+  .sph-pct.light {
+    color: #ffffff;
+  }
+  main .sph-add .sph {
+    border-color: rgba(243, 235, 216, 0.32);
+  }
+  .sph-add .plus {
+    color: #8ca5ff;
+  }
+  .sph-add .sph-name {
+    color: rgba(243, 235, 216, 0.6);
+  }
+  main .sph-editbtn {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.3);
+    color: #f3ebd8;
+  }
+
+  /* ---------- سطر حالة التقسيمة ---------- */
+  main .bud-split-state {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.18);
+    color: rgba(243, 235, 216, 0.72);
+  }
+  main .bud-split-state[data-state="ok"] {
+    color: #6fe0a2;
+    border-color: rgba(79, 212, 140, 0.4);
+  }
+  main .bud-split-state[data-state="warn"] {
+    color: #ff8a73;
+    border-color: rgba(255, 138, 115, 0.4);
+  }
+
+  /* ---------- المستهدف ---------- */
+  main .mz-goal {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.18);
+  }
+  main .mz-goal-name:focus {
+    border-bottom-color: rgba(243, 235, 216, 0.3);
+  }
+  main .mz-goal-del {
+    border-color: rgba(243, 235, 216, 0.2);
+    color: rgba(243, 235, 216, 0.6);
+  }
+  main .mz-goal-del.ask {
+    border-color: #ff8a73;
+    color: #ff8a73;
+  }
+  main .mz-goal-bar {
+    background: rgba(243, 235, 216, 0.16);
+  }
+  main .mz-goal[data-state="done"] .mz-goal-bar span {
+    background: #4fd48c;
+  }
+  main .mz-goal-save {
+    border-top-color: rgba(243, 235, 216, 0.12);
+  }
+  main .mz-goal-pct,
+  main .mz-goal-amt,
+  main .mz-goal-target-in,
+  main .mz-goal-add-name,
+  main .mz-goal-add-target {
+    background: #1c1815;
+    border-color: rgba(243, 235, 216, 0.2);
+    color: #f3ebd8;
+  }
+  main .mz-goal-pct::placeholder,
+  main .mz-goal-amt::placeholder,
+  main .mz-goal-add-name::placeholder,
+  main .mz-goal-add-target::placeholder {
+    color: rgba(243, 235, 216, 0.34);
+  }
+  main .mz-goal-add-go {
+    background: #f3ebd8;
+    border-color: #f3ebd8;
+    color: #14110e;
+  }
+  main .mz-goal-empty {
+    border-color: rgba(243, 235, 216, 0.28);
+    color: rgba(243, 235, 216, 0.6);
+  }
+
+  /* ---------- صف القفل داخل الصفحة ---------- */
+  main .mz-ctl {
+    border-top-color: rgba(243, 235, 216, 0.14);
+  }
+  main .mz-ctl-label {
+    color: rgba(243, 235, 216, 0.55);
+  }
+  main .mz-ctl button {
+    border-color: rgba(243, 235, 216, 0.3);
+    color: #f3ebd8;
+  }
+  main .mz-ctl button:active {
+    background: #f3ebd8;
+    color: #14110e;
+  }
+
+  /* ---------- شاشة القفل ---------- */
+  #mz-lock {
+    background: #14110e;
+    color: #f3ebd8;
+  }
+  #mz-lock .mz-sub {
+    color: rgba(243, 235, 216, 0.55);
+  }
+  #mz-lock .mz-dot {
+    border-color: rgba(243, 235, 216, 0.45);
+  }
+  #mz-lock .mz-dot.on {
+    background: #f3ebd8;
+    border-color: #f3ebd8;
+  }
+  #mz-lock .mz-err {
+    color: #ff8a73;
+  }
+  #mz-lock .mz-err.quiet {
+    color: rgba(243, 235, 216, 0.5);
+  }
+  #mz-lock .mz-key {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.34);
+    color: #f3ebd8;
+  }
+  #mz-lock .mz-key:active {
+    background: #f3ebd8;
+    color: #14110e;
+  }
+  #mz-lock .mz-key.small {
+    background: transparent;
+    border-color: rgba(243, 235, 216, 0.24);
+    color: rgba(243, 235, 216, 0.7);
+  }
+  #mz-lock .mz-key.small:active {
+    background: #f3ebd8;
+    color: #14110e;
+  }
+  #mz-lock .mz-key.ghost {
+    background: transparent;
+    border-color: transparent;
+  }
+  #mz-lock .mz-link {
+    color: rgba(243, 235, 216, 0.6);
+  }
+  #mz-lock .mz-link:active {
+    color: #f3ebd8;
+  }
+  #mz-lock .mz-panel {
+    background: #241f1b;
+    border-color: rgba(243, 235, 216, 0.34);
+  }
+  #mz-lock .mz-panel p,
+  #mz-lock .mz-panel .mz-steps {
+    color: rgba(243, 235, 216, 0.74);
+  }
+  #mz-lock .mz-panel p b {
+    color: #f3ebd8;
+  }
+  #mz-lock .mz-btn {
+    background: #f3ebd8;
+    border-color: #f3ebd8;
+    color: #14110e;
+  }
+  #mz-lock .mz-btn.ghost {
+    background: #1c1815;
+    color: #f3ebd8;
+  }
+  #mz-lock .mz-btn.danger {
+    background: #c0392b;
+    border-color: #c0392b;
+    color: #fff3ef;
+  }
+
+  /* ---------- بند زاد عن مبلغه + سطر الكورات ---------- */
+  .sph-legend {
+    color: rgba(243, 235, 216, 0.6);
+  }
+  .sph-item.sph-over .sph {
+    border-color: #ff8a73;
+    box-shadow: 0 0 0 3px rgba(255, 138, 115, 0.18);
+  }
+  .sph-item.sph-over .sph-amt,
+  .sph-item.sph-over .sph-meta {
+    color: #ff8a73;
+  }
+
+  /* ---------- بنود مرة واحدة ---------- */
+  .bud-once-chip {
+    border-color: rgba(243, 235, 216, 0.3);
+    color: rgba(243, 235, 216, 0.6);
+  }
+  .bud-once-chip[aria-pressed="true"] {
+    background: #f3ebd8;
+    border-color: #f3ebd8;
+    color: #14110e;
+  }
+  .bud-row.bud-once {
+    border-inline-start-color: rgba(140, 165, 255, 0.6);
+  }
+
+  /* ---------- نسخة احتياطية ---------- */
+  .mz-backup {
+    border-top-color: rgba(243, 235, 216, 0.14);
+  }
+  .mz-backup-title {
+    color: #f3ebd8;
+  }
+  .mz-backup-cap {
+    color: rgba(243, 235, 216, 0.6);
+  }
+  .mz-backup-btn {
+    border-color: rgba(243, 235, 216, 0.3);
+    color: #f3ebd8;
+  }
+  .mz-backup-btn.solid {
+    background: #f3ebd8;
+    border-color: #f3ebd8;
+    color: #14110e;
+  }
+  .mz-backup-msg {
+    color: #6fe0a2;
+  }
+  .mz-backup-msg.bad {
+    color: #ff8a73;
+  }
+  .mz-backup-ask {
+    color: rgba(243, 235, 216, 0.72);
+  }
+  .mz-sync-input {
+    border-color: rgba(243, 235, 216, 0.22);
+    background: rgba(243, 235, 216, 0.05);
+    color: #f3ebd8;
+  }
+  .mz-sync-status {
+    color: rgba(243, 235, 216, 0.6);
+  }
+  .mz-sync-status.ok {
+    color: #6fe0a2;
+  }
+  .mz-sync-status.warn {
+    color: #ff8a73;
+  }
+  .mz-sync-note {
+    color: rgba(243, 235, 216, 0.5);
+  }
+  .mz-sync-banner {
+    background: rgba(255, 138, 115, 0.09);
+    border-color: rgba(255, 138, 115, 0.26);
+  }
+  .mz-sync-banner-text {
+    color: #ff8a73;
+  }
+  .mz-sync-room {
+    color: rgba(243, 235, 216, 0.5);
+  }
+  .mz-sync-gate {
+    background: rgba(255, 138, 115, 0.09);
+    border-color: rgba(255, 138, 115, 0.26);
+  }
+  .mz-sync-gate-title {
+    color: #ff8a73;
+  }
+  .mz-sync-gate-text {
+    color: rgba(243, 235, 216, 0.75);
+  }
+  .mz-backup-btn.ghost {
+    border-color: transparent;
+    background: transparent;
+    color: rgba(243, 235, 216, 0.55);
+  }
+  .mz-eye,
+  .mz-vis-eye {
+    color: rgba(243, 235, 216, 0.5);
+  }
+  .mz-eye:hover,
+  .mz-vis-eye:hover,
+  .mz-eye[aria-pressed="true"],
+  .mz-vis-eye[aria-pressed="true"] {
+    color: #f3ebd8;
+  }
+  .mz-eye[aria-pressed="true"] {
+    background: rgba(243, 235, 216, 0.1);
+  }
+  @supports not (-webkit-text-security: disc) {
+    html.mz-hide-income .bud-amount:has(> input[aria-label="الدخل الشهري"])::after {
+      color: rgba(243, 235, 216, 0.75);
+    }
+  }
+
+  .mz-vis-hid::after {
+    color: var(--mz-dot, #f3ebd8);
+    -webkit-text-fill-color: var(--mz-dot, #f3ebd8);
+  }
+  .mz-vis-locked {
+    background: rgba(243, 235, 216, 0.05);
+  }
+  .mz-vis-note {
+    color: rgba(243, 235, 216, 0.5);
+  }
+  .mz-vis-eye.is-hidden {
+    color: #ff8a73;
+  }
+  .mz-vis-hint {
+    color: rgba(243, 235, 216, 0.5);
+  }
+}

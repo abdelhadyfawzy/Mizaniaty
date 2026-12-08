@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أول الشهر</title>
+<meta name="theme-color" content="#F6EFDD" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14110E" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="أول الشهر">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="أول الشهر">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='23.5' fill='%231f5f5b'/><rect x='23.75' y='53.5' width='12.5' height='20' rx='6.25' fill='%23faf8f6'/><rect x='43.75' y='41.5' width='12.5' height='32' rx='6.25' fill='%23faf8f6'/><rect x='63.75' y='29.5' width='12.5' height='44' rx='6.25' fill='%23faf8f6'/></svg>">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<script>try{if(localStorage.getItem("budget-house-hide-income")==="1")document.documentElement.className+=" mz-hide-income"}catch(e){}</script>
+<link rel="stylesheet" href="base.css">
+<script>try{if(localStorage.getItem("budget-lock-v1")){document.documentElement.className+=" mz-locked"}else if(!localStorage.getItem("budget-house-v1")&&!/[?&#]b[12]\./.test(location.search+location.hash)){window.__mzFresh=1}}catch(e){}</script>
+<link rel="preload" href="Cairo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Tajawal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="spheres.css">
+<link rel="stylesheet" href="merge.css">
+<link rel="stylesheet" href="lock.css">
+<link rel="stylesheet" href="dark.css">
+</head>
+<body>
+<div id="root"></div>
+<script src="react.js"></script>
+<script src="react-dom.js"></script>
+<script src="app.js"></script>
+<script>
+/* تسجيل الـ service worker + تحديث واحد هادي لما ينزل بناء جديد.
+   لو المستخدم بيكتب في خانة، التحديث بيستنى لحد ما يسيب الخانة. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloading = false;
+  function reloadNow() {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController || reloading) return;
+    var active = document.activeElement;
+    if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) {
+      active.addEventListener('blur', reloadNow, { once: true });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') reloadNow();
+      }, { once: true });
+      return;
+    }
+    reloadNow();
+  });
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+})();
+</script>
+<script src="lock.js"></script>
+<script src="goals.js"></script>
+<script src="backup.js"></script>
+<script src="noble.js"></script>
+<script src="sync.js"></script>
+<script src="hide.js"></script>
+<script src="vis.js"></script>
+<script src="layer.js"></script>
+<script src="auto.js"></script>
+<script src="remind.js"></script>
+<script src="report.js"></script>
+</body>
+</html>

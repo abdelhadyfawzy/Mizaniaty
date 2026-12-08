@@ -1,0 +1,7 @@
+/* ==========================================================================
+   أول الشهر — fonts.css — 3 خطوط بس: Cairo 800 للعناوين، Tajawal 400/700 للنص.
+   font-display: swap عشان أول رسم ما يستناش الخطوط.
+   ========================================================================== */
+@font-face{font-family:'Cairo';src:url('Cairo-800.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('Tajawal-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('Tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}

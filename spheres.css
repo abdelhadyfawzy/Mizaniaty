@@ -1,0 +1,394 @@
+/* ===== أول الشهر — liquid spheres ===== */
+.sph-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* month strip */
+.sph-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 2px 0 16px;
+  padding: 1px 0;
+}
+.sph-tabs::-webkit-scrollbar {
+  display: none;
+}
+.sph-tab {
+  flex: 0 0 auto;
+  height: 31px;
+  padding: 0 10px;
+  border: 1.5px solid rgba(20, 26, 34, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(20, 26, 34, 0.62);
+  font-family: "Tajawal", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+.sph-tab.is-on {
+  background: #141a22;
+  border-color: #141a22;
+  color: #f6efdd;
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 0 14px;
+  height: 33px;
+  margin-top: -1px;
+}
+
+/* hero: daily figure and the buffer that feeds it, on one baseline */
+.sph-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #fff;
+  border: 1.5px solid #141a22;
+  border-radius: 18px;
+  padding: 15px 17px 13px;
+  margin: 24px 0 22px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 16px;
+  row-gap: 1px;
+  align-items: baseline;
+}
+.hl {
+  font-family: "Tajawal", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(20, 26, 34, 0.55);
+  white-space: nowrap;
+}
+.hl.end,
+.hnote.end {
+  justify-self: end;
+  text-align: end;
+}
+.hn {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -2px;
+  color: #141a22;
+  font-variant-numeric: tabular-nums;
+  justify-self: start;
+}
+.hn2 {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -1px;
+  color: #141a22;
+  font-variant-numeric: tabular-nums;
+  justify-self: end;
+}
+.hnote {
+  font-family: "Tajawal", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(20, 26, 34, 0.5);
+}
+.hero-meta {
+  font-family: "Tajawal", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(20, 26, 34, 0.5);
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(20, 26, 34, 0.1);
+}
+
+/* sphere */
+.sph {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 1.5px solid #141a22;
+  background: #fbf7ec;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wave {
+  animation: wv 9s linear infinite;
+  animation-delay: var(--d, 0s);
+  will-change: transform;
+}
+.wave.b {
+  animation-duration: 13s;
+}
+@keyframes wv {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100px);
+  }
+}
+
+.sph-pct {
+  position: absolute;
+  left: 50%;
+  top: 23%;
+  transform: translateX(-50%);
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.1px;
+}
+.sph-pct.dark {
+  color: rgba(20, 26, 34, 0.62);
+}
+.sph-pct.light {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* grid rhythm: sphere 88 + 9 + name 17 + 2 + amount 20 + 1 + meta 15 */
+.sph-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 12px;
+}
+.sph-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sph-name {
+  margin-top: 9px;
+  height: 17px;
+  white-space: nowrap;
+  font-family: "Tajawal", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 17px;
+  color: #141a22;
+}
+.sph-amt {
+  margin-top: 2px;
+  height: 20px;
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 20px;
+  color: #141a22;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.2px;
+}
+.sph-meta {
+  margin-top: 1px;
+  height: 15px;
+  font-family: "Tajawal", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  color: rgba(20, 26, 34, 0.55);
+}
+
+/* add tile */
+.sph-add .sph {
+  background: transparent;
+  border-style: dashed;
+  border-color: rgba(20, 26, 34, 0.3);
+  display: grid;
+  place-items: center;
+}
+.sph-add .plus {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: #2e4cb8;
+  line-height: 1;
+}
+.sph-add .sph-name {
+  color: rgba(20, 26, 34, 0.6);
+}
+
+/* affordance */
+.sph-editbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  border: 1.5px solid #141a22;
+  border-radius: 12px;
+  background: #fff;
+  color: #141a22;
+  font-family: "Tajawal", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 13px;
+}
+
+/* keep the real editor reachable but out of this frame */
+.sph-edit {
+  display: none;
+}
+
+/* motion control */
+.sph-off .wave {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+}
+.freeze .wave {
+  animation-play-state: paused !important;
+  animation-delay: calc((var(--t, 0) * -1s) + var(--d, 0s)) !important;
+}
+
+/* focus frame */
+body.sph-focus main .file-intro,
+body.sph-focus main .bud-store,
+body.sph-focus main .file-caption,
+body.sph-focus main .file-closing,
+body.sph-focus main .file-fact,
+body.sph-focus main .file-group-label,
+body.sph-focus main .bud-buffer-row {
+  display: none !important;
+}
+body.sph-focus main section.file-group:not(:nth-of-type(3)) {
+  display: none !important;
+}
+body.sph-focus .bud-total,
+body.sph-focus .bud-total-row,
+body.sph-focus .bud-daily {
+  display: none !important;
+}
+
+/* full page frame */
+body.sph-full main .file-intro,
+body.sph-full main .bud-store,
+body.sph-full main .file-caption,
+body.sph-full main .file-closing,
+body.sph-full main .file-fact,
+body.sph-full main .file-group-label,
+body.sph-full main .bud-buffer-row {
+  display: none !important;
+}
+main .awwal-hide {
+  display: none !important;
+}
+body.sph-full .bud-fab {
+  display: none !important;
+}
+body.sph-full .sph-edit {
+  display: block !important;
+}
+body.sph-full .sph-editbtn {
+  display: none !important;
+}
+.sph-editlabel {
+  font-family: "Tajawal", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(20, 26, 34, 0.55);
+  margin: 12px 0 -2px;
+}
+
+/* paid fixed rows */
+main .bud-row[data-done] .bud-title {
+  color: rgba(20, 26, 34, 0.42);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+main .bud-row[data-done] .bud-input {
+  color: rgba(20, 26, 34, 0.42);
+  text-decoration: line-through;
+}
+main .bud-row[data-done] .bud-detail {
+  opacity: 0.55;
+}
+
+/* split editor rows: tighter fields, quiet rules */
+.sph-edit .bud-row {
+  border-top: 1px solid rgba(20, 26, 34, 0.1);
+  padding: 9px 0;
+}
+.sph-edit .bud-input {
+  width: 64px;
+  border-bottom: 1px solid rgba(20, 26, 34, 0.2);
+  font-size: 13.5px;
+}
+.sph-edit .bud-pct-input {
+  width: 28px;
+}
+.sph-edit .bud-unit {
+  font-size: 10px;
+  color: rgba(20, 26, 34, 0.45);
+}
+.sph-edit .bud-title {
+  font-size: 13px;
+}
+.sph-edit .bud-detail {
+  font-size: 10.5px;
+  color: rgba(20, 26, 34, 0.45);
+}
+
+/* primary action stays ink, blue belongs to the money */
+.bud-add-go:not(:disabled) {
+  background: #141a22 !important;
+  border-color: #141a22 !important;
+  color: #f6efdd !important;
+}
+.bud-add-go:disabled {
+  background: #efe8d6 !important;
+  border-color: rgba(20, 26, 34, 0.2) !important;
+  color: rgba(20, 26, 34, 0.3) !important;
+  box-shadow: none !important;
+}
+.bud-save {
+  background: #141a22 !important;
+  border: 1.5px solid #141a22 !important;
+  border-radius: 12px !important;
+  color: #f6efdd !important;
+  box-shadow: none !important;
+}
+.bud-reset {
+  border: 1.5px solid #141a22 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: #141a22 !important;
+  box-shadow: none !important;
+}
+
+/* ---- سطر توضيحي فوق الكورات: النسبة جوه الكورة = اللي فاضل من البند ---- */
+.sph-legend {
+  margin: 0;
+  font-family: "Tajawal", sans-serif;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: rgba(20, 26, 34, 0.55);
+}
+
+/* ---- بند زاد عن مبلغه: إطار أحمر والمتبقي صفر ---- */
+.sph-item.sph-over .sph {
+  border-color: #a82a17;
+  box-shadow: 0 0 0 3px rgba(207, 51, 32, 0.14);
+}
+.sph-item.sph-over .sph-amt,
+.sph-item.sph-over .sph-meta {
+  color: #a82a17;
+  font-weight: 700;
+}
+
+/* ---- الكمبيوتر: الكورات 4 في السطر بدل 2 ---- */
+@media (min-width: 700px) {
+  .sph-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

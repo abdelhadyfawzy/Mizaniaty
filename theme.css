@@ -1,0 +1,323 @@
+/* ==========================================================================
+   أول الشهر — theme.css — الهوية (ألوان + خطوط + كروت)
+   ده دمج palette.css و type-and-cards.css في ملف واحد بنفس ترتيب القواعد،
+   بعد شيل كل قاعدة كانت بتتغطى بعدها وما بتظهرش أصلاً.
+   اللي هنا هو اللي بيفرق فعلاً: التوكنز (--bud-* / --ds-*)، الخطوط، الكروت،
+   الأزرار، وشريط الحالة. الوضع الليلي مش هنا: dark.css بيعيد القيم جوه @media.
+   ========================================================================== */
+body {
+  background-size: 7px 7px;
+}
+
+main.file-card {
+  --bud-accent-soft: #e2e8fc;
+  --bud-green-soft: #ddf4e6;
+  --bud-amber: #a86b00;
+  --bud-amber-soft: #fbeecd;
+  --bud-red: #cf3320;
+  --bud-red-soft: #fbe0da;
+}
+main .file-fact {
+  font-family: "Tajawal", sans-serif;
+  letter-spacing: 0;
+}
+main .file-intro {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: rgba(20, 26, 34, 0.7);
+}
+main .file-group-label {
+  background: #141a22;
+  color: #fdfaf1;
+  font-family: "Tajawal", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  width: fit-content;
+}
+main .file-caption {
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(20, 26, 34, 0.58);
+}
+main .file-closing {
+  color: rgba(20, 26, 34, 0.52);
+}
+
+main.file-card .bud-store,
+main.file-card .bud-store[data-usable] {
+  background: #141a22;
+  padding: 5px 12px;
+  border-radius: 9px;
+  margin-top: 12px;
+  color: #fdfaf1;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.bud-tick[aria-pressed="true"] .bud-mark {
+  color: #ffffff;
+}
+
+.bud-input {
+  border-radius: 0;
+}
+.bud-input:focus {
+  border-bottom-color: #2447d6;
+}
+.bud-unit {
+  font-size: 10.5px;
+  color: rgba(20, 26, 34, 0.5);
+}
+
+.bud-total {
+  border: 2px solid #141a22;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 #141a22;
+  padding: 18px var(--bud-pad);
+}
+.bud-total-row {
+  font-size: 13.5px;
+  color: rgba(20, 26, 34, 0.72);
+}
+.bud-total-row b {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #141a22;
+}
+.bud-big b {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 33px;
+  font-weight: 900;
+  color: #2447d6;
+  letter-spacing: -0.5px;
+}
+.bud-total-strong b {
+  font-size: 33px;
+}
+.bud-total-row.bud-big {
+  border-top: 2px solid #141a22;
+  padding-top: 12px;
+  margin-top: 4px;
+}
+.bud-key {
+  color: #0d6b38;
+  font-weight: 700;
+  border-inline-start: 3px solid #128a45;
+}
+
+.bud-daily {
+  background: #ddf4e6;
+  border: 2px solid #141a22;
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 #141a22;
+  color: #0d5f32;
+}
+.bud-daily {
+  padding: 11px 14px;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.bud-daily b {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: #0d5f32;
+}
+.bud-daily span {
+  font-size: 11.5px;
+}
+.bud-daily span {
+  color: rgba(13, 95, 50, 0.72);
+}
+.bud-daily[data-state="over"] {
+  background: #fbe0da;
+  box-shadow: 3px 3px 0 #141a22;
+  color: #a82a17;
+}
+
+.bud-chip,
+.bud-spend-btn {
+  border: 2px solid #141a22;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #141a22;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 #141a22;
+}
+.bud-add-go {
+  border: 2px solid #141a22;
+  border-radius: 11px;
+  background: #2447d6;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 #141a22;
+}
+.bud-empty {
+  border: 2px dashed rgba(20, 26, 34, 0.45);
+  border-radius: 12px;
+  background: #ffffff;
+}
+.bud-bar {
+  border-radius: 6px;
+  background: #ece3cd;
+  border: 1.5px solid #141a22;
+}
+.bud-bar span {
+  border-radius: 4px;
+}
+.bud-spend-panel {
+  border-radius: 12px;
+  border: 2px solid #141a22;
+  background: #f7f2e3;
+}
+.bud-spend {
+  border-bottom: 1.5px solid rgba(20, 26, 34, 0.16);
+}
+.bud-spend-sum {
+  color: rgba(20, 26, 34, 0.66);
+}
+.bud-spend-sum bdi {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-weight: 800;
+  color: #141a22;
+}
+.bud-save,
+.bud-reset,
+main.file-card .bud-actions button {
+  border: 2px solid #141a22;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #141a22;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 #141a22;
+}
+.bud-fab {
+  border: 2px solid #141a22;
+  border-radius: 14px;
+  background: #2447d6;
+  color: #ffffff;
+  box-shadow: 4px 4px 0 #141a22;
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+/* ===== أول الشهر — refined layer ===== */
+html,
+body {
+  background: #f6efdd !important;
+}
+body {
+  background-image: none !important;
+}
+
+main.file-card {
+  --bud-font: "Tajawal", "IBM Plex Sans Arabic", sans-serif;
+  --bud-accent: #2447d6;
+  --bud-ink: #141a22;
+  --bud-ink-2: rgba(20, 26, 34, 0.66);
+  --bud-ink-3: rgba(20, 26, 34, 0.48);
+  --bud-surface: #fff;
+  --bud-surface-2: #f3ebd9;
+  --bud-line: rgba(20, 26, 34, 0.16);
+  --bud-green: #128a45;
+  --bud-r: 18px;
+  --bud-r-sm: 12px;
+  --bud-shadow: none;
+  --bud-shadow-lift: none;
+  --ds-ink: #141a22;
+  --ds-ink-2: rgba(20, 26, 34, 0.66);
+  --ds-ink-3: rgba(20, 26, 34, 0.48);
+  --ds-page: #f6efdd;
+  padding: 22px 18px 26px;
+  gap: 24px;
+  color: #141a22;
+}
+
+/* header */
+main .file-header {
+  gap: 6px;
+}
+main .file-title {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+  color: #141a22;
+}
+main .file-fact {
+  align-self: flex-start;
+  background: #fff;
+  border: 1.5px solid #141a22;
+  color: #141a22;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  margin-top: 2px;
+}
+main .file-intro,
+main .bud-store {
+  display: none;
+}
+
+/* section head */
+main .file-group {
+  gap: 14px;
+}
+main .file-group-label {
+  display: none;
+}
+main .file-group-heading {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #141a22;
+  letter-spacing: -0.2px;
+}
+
+/* rows */
+.bud-rows {
+  border: 0;
+}
+.bud-row {
+  border-top: 1px solid rgba(20, 26, 34, 0.1);
+}
+.bud-title {
+  font-family: "Tajawal", sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #141a22;
+}
+.bud-detail {
+  font-size: 11px;
+  color: rgba(20, 26, 34, 0.48);
+}
+.bud-input {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-weight: 800;
+  color: #141a22;
+  border-bottom: 1.5px solid rgba(20, 26, 34, 0.28);
+}
+.bud-value {
+  color: #2447d6;
+}
+.bud-tick .bud-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid #141a22;
+  background: #fff;
+  color: #fff;
+}
+.bud-tick[aria-pressed="true"] .bud-mark {
+  background: #128a45;
+  border-color: #128a45;
+  box-shadow: none;
+}
