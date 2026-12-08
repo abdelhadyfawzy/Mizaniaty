@@ -123,7 +123,7 @@
       }).join('')
       : '<li class="mz-rep-empty">لسه مفيش مصروف مسجل الشهر ده.</li>';
 
-    box.innerHTML =
+    var html =
       '<div class="file-group-head"><span class="file-group-label">التقرير</span><h2 class="file-group-heading">تقرير الشهر</h2></div>' +
       '<p class="mz-rep-sub">' + esc(label(cur.key)) + (old ? ' مقابل ' + esc(label(old.key)) : ' · مفيش شهر قبله نقارن بيه') + '</p>' +
       '<ul class="mz-rep-rows">' +
@@ -134,6 +134,7 @@
       '</ul>' +
       '<p class="mz-rep-h">فين راح الفلوس</p>' +
       '<ul class="mz-rep-cats">' + where + '</ul>';
+    if (box.innerHTML !== html) box.innerHTML = html;
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }

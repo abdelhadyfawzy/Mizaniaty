@@ -221,13 +221,14 @@
         '<div class="hero-meta">اكتب دخلك الشهر ده فوق، والأرقام هتتحسب لوحدها</div>';
       return;
     }
-    hero.innerHTML =
+    var heroHTML =
       '<div class="hero-grid">' +
       '<div class="hl">تقدير اليوم</div><div class="hl end">احتياطي حر</div>' +
       '<div class="hn">' + fmt(h.day) + '</div><div class="hn2">' + fmt(h.buf) + '</div>' +
       '<div class="hnote">جنيه في اليوم</div><div class="hnote end">بيغطي أي زيادة</div>' +
       '</div>' +
       '<div class="hero-meta">' + (h.days ? h.days + ' ' : '') + 'يوم باقي، بعد التحويش والثابت</div>';
+    if (hero.innerHTML !== heroHTML) hero.innerHTML = heroHTML;
   }
 
   // سطر توضيحي فوق الكورات: النسبة جوه الكورة = اللي فاضل من البند
@@ -351,8 +352,9 @@
   var t = null;
   new MutationObserver(function () {
     if (applying) return;
-    clearTimeout(t);
+    if (t) return;
     t = setTimeout(function () {
+      t = 0;
       if (!document.getElementById('sph-wrap') || !document.getElementById('sph-grid')) once();
       else {
         applying = true;

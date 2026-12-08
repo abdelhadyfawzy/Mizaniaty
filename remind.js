@@ -120,9 +120,10 @@
         (f.due ? '<span class="mz-remind-day">يوم ' + f.due + '</span>' : '') +
         '</li>';
     }).join('');
-    box.innerHTML = '<p class="mz-remind-t">' + head + '</p>' +
+    var html = '<p class="mz-remind-t">' + head + '</p>' +
       '<p class="mz-remind-s">' + sub + '</p>' +
       '<ul class="mz-remind-list">' + rows + '</ul>';
+    if (box.innerHTML !== html) box.innerHTML = html;
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
