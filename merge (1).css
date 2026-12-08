@@ -1,0 +1,1207 @@
+/* ==========================================================================
+   أول الشهر — merge.css — شريط الشهور، سطر التقسيمة، سجل المصروف، والمستهدف
+   القواعد اللي بتربط طبقة العرض (layer.js) بالتطبيق: شريط الشهور الحقيقي،
+   صفوف الإضافة، سجل المصروف، وقسم المستهدف (.mz-goal-*) اللي goals.js بيرسمه.
+   ========================================================================== */
+/* أول الشهر — تنسيق الدمج: شريط الشهور الحقيقي، سطر التقسيمة، وإخفاء زرار البند الزايد. */
+
+/* month strip: نفس شكل التابات المعتمدة، على شريط الشهور اللي التطبيق بيرسمه */
+main .bud-months {
+  flex-wrap: wrap;
+  overflow: visible;
+  margin: 0 -18px 12px;
+  padding: 8px 4px;
+  gap: 4px;
+  background: #f6efdd;
+}
+main .bud-months .bud-month {
+  border: 1.5px solid rgba(20, 26, 34, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(20, 26, 34, 0.62);
+  font-family: "Tajawal", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  height: 31px;
+  padding: 0 6px;
+  line-height: 1;
+  transition:
+    background 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+main .bud-months .bud-month[aria-selected="true"] {
+  background: #141a22;
+  border-color: #141a22;
+  color: #f6efdd;
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 0 10px;
+  height: 33px;
+  margin-top: -1px;
+}
+main .bud-months .bud-month:focus-visible {
+  outline: 2px solid #2447d6;
+  outline-offset: 2px;
+}
+main .bud-months .bud-month-add {
+  color: #141a22;
+  padding: 0 11px;
+}
+
+/* زرار "ضيف بند" القديم بيتشال من الشكل، والكورة الزايدة هي اللي بتضيف */
+main .bud-chip {
+  display: none !important;
+}
+
+/* الكورة الزايدة بقت زرار */
+main .sph-add {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* سطر حالة التقسيمة: هادي، وتحته الصفوف */
+main .bud-split-state {
+  border: 1.5px solid rgba(20, 26, 34, 0.18);
+  border-radius: 12px;
+  background: #fff;
+  color: rgba(20, 26, 34, 0.72);
+  font-family: "Tajawal", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.75;
+  padding: 8px 12px;
+  margin: 0 0 6px;
+}
+main .bud-split-state[data-state="ok"] {
+  color: #0d5f32;
+  border-color: rgba(18, 138, 69, 0.35);
+}
+main .bud-split-state[data-state="warn"] {
+  color: #a82a17;
+  border-color: rgba(207, 51, 32, 0.35);
+}
+
+/* الشريط اللي تحت زرار الحفظ مخفي في الشكل الكامل، فمساحته بتتشال */
+body.sph-full main .bud-spacer {
+  display: none !important;
+}
+
+/* ---------- صفوف الإضافة اللي رجعت: بند ثابت، استرجاع لينك، مصروف ---------- */
+main .bud-add {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid rgba(20, 26, 34, 0.5);
+  border-radius: 14px;
+  background: #fff;
+  padding: 9px 12px;
+  margin-top: 12px;
+}
+main .bud-add .bud-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid rgba(20, 26, 34, 0.18);
+  border-radius: 0;
+  font-family: "Tajawal", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #141a22;
+  padding: 5px 2px;
+}
+main .bud-add .bud-input::placeholder {
+  color: rgba(20, 26, 34, 0.35);
+  font-weight: 500;
+}
+main .bud-add .bud-input:focus {
+  border-bottom-color: #2447d6;
+  outline: none;
+}
+main .bud-add .bud-add-amt {
+  flex: 0 0 82px;
+  text-align: end;
+}
+main .bud-add .bud-add-go {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  border-radius: 11px;
+  padding: 0 12px;
+  box-shadow: none;
+  font-family: "Tajawal", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+main .bud-add .bud-add-go:disabled {
+  background: #f3ebd9 !important;
+  border: 1.5px solid rgba(20, 26, 34, 0.12) !important;
+  color: rgba(20, 26, 34, 0.32) !important;
+}
+
+/* ---------- سجل المصروف ---------- */
+main .bud-spend {
+  border-top: 1px solid rgba(20, 26, 34, 0.1);
+  padding: 11px 0 12px;
+}
+main .bud-spend-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+main .bud-spend-sum {
+  font-family: "Tajawal", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: rgba(20, 26, 34, 0.62);
+}
+main .bud-spend-sum bdi {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-weight: 800;
+  color: #141a22;
+}
+main .bud-spend[data-state="ok"] .bud-spend-sum bdi:last-of-type {
+  color: #0d5f32;
+}
+main .bud-spend[data-state="warn"] .bud-spend-sum bdi:last-of-type {
+  color: #a86b00;
+}
+main .bud-spend[data-state="over"] .bud-spend-sum bdi:last-of-type {
+  color: #a82a17;
+}
+main .bud-spend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  border: 1.5px solid rgba(20, 26, 34, 0.26);
+  border-radius: 10px;
+  background: #fff;
+  color: #141a22;
+  font-family: "Tajawal", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 9px;
+  min-height: 0;
+  box-shadow: none;
+  line-height: 1;
+}
+main .bud-spend-btn:active {
+  background: #141a22;
+  color: #f6efdd;
+}
+main .bud-bar {
+  height: 5px;
+  margin-top: 9px;
+  border: 0;
+  border-radius: 999px;
+  background: #efe8d6;
+  overflow: hidden;
+}
+main .bud-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #2447d6;
+}
+main .bud-spend[data-state="warn"] .bud-bar span {
+  background: #a86b00;
+}
+main .bud-spend[data-state="over"] .bud-bar span {
+  background: #a82a17;
+}
+main .bud-spend-panel {
+  margin-top: 10px;
+  border: 1.5px solid rgba(20, 26, 34, 0.16);
+  border-radius: 14px;
+  background: #fbf7ec;
+  padding: 10px 12px;
+}
+main .bud-spend-panel .bud-add {
+  margin-top: 0;
+  border-color: rgba(20, 26, 34, 0.16);
+  padding: 7px 10px;
+}
+main .bud-entries {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+main .bud-entries li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(20, 26, 34, 0.08);
+  font-size: 12px;
+  color: rgba(20, 26, 34, 0.72);
+}
+main .bud-entries li:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+main .bud-entries b {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-weight: 800;
+  color: #141a22;
+}
+main .bud-entry-text {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+main .bud-entry-del {
+  border: 0;
+  background: none;
+  color: rgba(20, 26, 34, 0.3);
+  padding: 4px;
+  cursor: pointer;
+  display: inline-flex;
+}
+main .bud-empty {
+  border: 1.5px dashed rgba(20, 26, 34, 0.22);
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(20, 26, 34, 0.5);
+  font-size: 11.5px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+main .bud-error {
+  color: #a82a17;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+main .bud-saved {
+  margin-top: 12px;
+}
+main .bud-saved .bud-link {
+  width: 100%;
+  border: 1.5px solid rgba(20, 26, 34, 0.16);
+  border-radius: 12px;
+  background: #fff;
+  padding: 9px 10px;
+  font-size: 11px;
+  color: rgba(20, 26, 34, 0.6);
+}
+
+/* سطر واحد بين بنود المصروف بدل سطرين */
+main .bud-spend + .bud-spend {
+  border-top: 0;
+}
+
+/* تحذير حفظ الأرقام: مخفي في العادي، ويظهر بس لو المتصفح مش بيحفظ */
+main .bud-store[data-usable] {
+  display: none !important;
+}
+body.sph-full main .bud-store:not([data-usable]),
+body.sph-focus main .bud-store:not([data-usable]),
+main .bud-store:not([data-usable]) {
+  display: block !important;
+  text-align: center;
+  padding: 8px 12px;
+  line-height: 1.75;
+}
+main .bud-store:not([data-usable]) svg {
+  vertical-align: -2px;
+  margin-inline-end: 5px;
+}
+
+/* ---- قسم المستهدف ---- */
+.mz-goals {
+  margin-top: 20px;
+}
+.mz-goal-cap {
+  font-size: 12px;
+  line-height: 1.85;
+  color: rgba(20, 26, 34, 0.62);
+  margin: 0 0 12px;
+}
+.mz-goal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mz-goal {
+  border: 1.5px solid rgba(20, 26, 34, 0.16);
+  border-radius: 16px;
+  background: #fff;
+  padding: 12px 12px 10px;
+}
+.mz-goal-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mz-goal-name {
+  flex: 1 1 auto;
+  border: 0;
+  background: transparent;
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #141a22;
+  padding: 2px 0;
+  min-width: 0;
+}
+.mz-goal-name:focus {
+  outline: none;
+  border-bottom: 1.5px solid rgba(20, 26, 34, 0.28);
+}
+.mz-goal-del {
+  appearance: none;
+  border: 1.5px solid rgba(20, 26, 34, 0.18);
+  background: transparent;
+  color: rgba(20, 26, 34, 0.55);
+  border-radius: 9px;
+  min-width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: "Tajawal", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+.mz-goal-del.ask {
+  padding: 0 8px;
+  border-color: #a82a17;
+  color: #a82a17;
+}
+.mz-goal-nums {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(20, 26, 34, 0.7);
+}
+.mz-goal-nums b {
+  font-size: 16px;
+  font-weight: 800;
+  color: #141a22;
+}
+.mz-goal-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #efe8d6;
+  margin: 10px 0 8px;
+  overflow: hidden;
+}
+.mz-goal-bar span {
+  display: block;
+  height: 100%;
+  background: #2447d6;
+  border-radius: 999px;
+}
+.mz-goal[data-state="done"] .mz-goal-bar span {
+  background: #128a45;
+}
+.mz-goal-left {
+  font-size: 11.5px;
+  color: rgba(20, 26, 34, 0.62);
+}
+.mz-goal-left b {
+  color: #141a22;
+  font-weight: 700;
+}
+.mz-goal-save {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(20, 26, 34, 0.1);
+}
+.mz-goal-save-label {
+  font-size: 11.5px;
+  color: rgba(20, 26, 34, 0.55);
+}
+.mz-goal-pct,
+.mz-goal-amt,
+.mz-goal-target-in,
+.mz-goal-add-name,
+.mz-goal-add-target {
+  border: 1.5px solid rgba(20, 26, 34, 0.16);
+  border-radius: 10px;
+  background: #fff;
+  font-family: "Tajawal", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #141a22;
+  padding: 7px 8px;
+}
+.mz-goal-pct {
+  width: 52px;
+  text-align: center;
+}
+.mz-goal-amt {
+  width: 78px;
+}
+.mz-goal-target-in {
+  width: 104px;
+  font-weight: 500;
+}
+.mz-goal-unit {
+  font-size: 11.5px;
+  color: rgba(20, 26, 34, 0.55);
+}
+.mz-goal-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.mz-goal-add-name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mz-goal-add-target {
+  width: 130px;
+}
+.mz-goal-add-go {
+  appearance: none;
+  border: 1.5px solid #141a22;
+  border-radius: 11px;
+  background: #141a22;
+  color: #f6efdd;
+  font-family: "Tajawal", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mz-goal-empty {
+  border: 1.5px dashed rgba(20, 26, 34, 0.28);
+  border-radius: 14px;
+  padding: 14px 12px;
+  font-size: 12px;
+  color: rgba(20, 26, 34, 0.6);
+  text-align: center;
+}
+
+/* الحركة بتشتغل بس للكرات اللي على الشاشة */
+.sph-item:not(.sph-live) .wave {
+  animation-play-state: paused;
+}
+body.sph-hidden .wave {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none !important;
+  }
+}
+
+/* ---- نسبة المصروف من مبلغ البند، جنب "فاضل" ---- */
+main .bud-spend-sum[data-pct]::after {
+  content: " · " attr(data-pct);
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* ---- زرار مسح البند: مساحة لمس أوسع من غير ما الصف يعلى ---- */
+main .bud-entry-del {
+  padding: 10px;
+  margin: -5px;
+}
+
+/* ---- شارة نسبة الهدف ---- */
+.mz-goal-pct-badge {
+  flex: 0 0 auto;
+  min-width: 42px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bud-accent-soft);
+  color: var(--bud-accent);
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ---- زرار مسح الهدف: مساحة لمس أوسع ---- */
+.mz-goal-del {
+  min-width: 34px;
+  height: 34px;
+}
+
+/* ---- بنود مرة واحدة: شيب في صف البند + علامة على الصف ---- */
+.bud-once-chip {
+  align-self: flex-start;
+  margin-top: 4px;
+  border: 1.5px dashed rgba(20, 26, 34, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(20, 26, 34, 0.6);
+  font-family: "Tajawal", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.bud-once-chip[aria-pressed="true"] {
+  border-style: solid;
+  border-color: #141a22;
+  background: #141a22;
+  color: #f6efdd;
+}
+.bud-row.bud-once {
+  border-inline-start: 3px solid rgba(36, 71, 214, 0.45);
+  padding-inline-start: 8px;
+}
+
+/* ---- نسخة احتياطية من الأرقام (backup.js) ---- */
+.mz-backup {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(20, 26, 34, 0.12);
+}
+.mz-backup-title {
+  margin: 0 0 6px;
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #141a22;
+}
+.mz-backup-cap {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: rgba(20, 26, 34, 0.6);
+}
+.mz-sync [hidden],
+.mz-backup[hidden] {
+  display: none !important;
+}
+.mz-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mz-backup-btn {
+  appearance: none;
+  border: 1.5px solid rgba(20, 26, 34, 0.28);
+  border-radius: 11px;
+  background: transparent;
+  color: #141a22;
+  padding: 9px 12px;
+  font-family: "Tajawal", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mz-backup-btn.solid {
+  background: #141a22;
+  border-color: #141a22;
+  color: #f6efdd;
+}
+.mz-backup-msg {
+  margin: 8px 0 0;
+  min-height: 16px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: #0d5f32;
+}
+.mz-backup-msg.bad {
+  color: #a82a17;
+}
+.mz-backup-confirm {
+  margin-top: 10px;
+}
+.mz-backup-ask {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: rgba(20, 26, 34, 0.72);
+}
+
+/* ---- مزامنة مع تليفون تاني (sync.js) ---- */
+.mz-sync-link {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.mz-sync-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 10.5px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(20, 26, 34, 0.18);
+  background: rgba(20, 26, 34, 0.04);
+  color: #141a22;
+}
+.mz-sync-status {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  font-weight: 600;
+  color: rgba(20, 26, 34, 0.6);
+}
+.mz-sync-status.ok {
+  color: #0d5f32;
+}
+.mz-sync-status.warn {
+  color: #a82a17;
+}
+.mz-sync-note {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.75;
+  color: rgba(20, 26, 34, 0.55);
+}
+.mz-sync-banner {
+  margin-top: 10px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: rgba(168, 42, 23, 0.07);
+  border: 1px solid rgba(168, 42, 23, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.mz-sync-banner-text {
+  font-size: 11.5px;
+  line-height: 1.7;
+  font-weight: 600;
+  color: #a82a17;
+}
+
+.mz-sync-room {
+  margin-top: 8px;
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: rgba(20, 26, 34, 0.55);
+  word-break: break-word;
+}
+.mz-sync-gate {
+  margin-top: 10px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgba(168, 42, 23, 0.06);
+  border: 1px solid rgba(168, 42, 23, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+.mz-sync-gate-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #a82a17;
+}
+.mz-sync-gate-text {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: rgba(20, 26, 34, 0.72);
+}
+.mz-backup-btn.ghost {
+  border-color: transparent;
+  background: transparent;
+  color: rgba(20, 26, 34, 0.6);
+  text-decoration: underline;
+  padding: 4px 2px;
+}
+
+/* ---- اخفاء الدخل من الشاشة (hide.js) ---- */
+html.mz-hide-income .bud-amount:has(> input[aria-label="الدخل الشهري"]) > input {
+  -webkit-text-security: disc;
+  letter-spacing: 0.1em;
+}
+@supports not (-webkit-text-security: disc) {
+  html.mz-hide-income .bud-amount:has(> input[aria-label="الدخل الشهري"]) {
+    position: relative;
+  }
+  html.mz-hide-income .bud-amount:has(> input[aria-label="الدخل الشهري"]) > input {
+    color: transparent !important;
+  }
+  html.mz-hide-income .bud-amount:has(> input[aria-label="الدخل الشهري"])::after {
+    content: "\2022\2022\2022\2022\2022\2022";
+    position: absolute;
+    inset-inline-start: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgba(20, 26, 34, 0.7);
+    pointer-events: none;
+  }
+}
+.mz-eye,
+.mz-vis-eye {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 5px;
+  margin: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  border-radius: 9px;
+  color: rgba(20, 26, 34, 0.5);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mz-eye:hover,
+.mz-vis-eye:hover {
+  color: #141a22;
+}
+.mz-eye[aria-pressed="true"],
+.mz-vis-eye[aria-pressed="true"] {
+  color: #141a22;
+  background: rgba(20, 26, 34, 0.07);
+}
+
+/* ---- مين يشوف إيه (vis.js) ---- */
+.mz-vis-hid {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+.mz-vis-hid::after {
+  content: "\2022\2022\2022\2022";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.1em;
+  color: var(--mz-dot, #141a22);
+  -webkit-text-fill-color: var(--mz-dot, #141a22);
+}
+.mz-vis-mask {
+  -webkit-text-security: disc;
+  letter-spacing: 0.12em;
+}
+.mz-vis-locked input,
+.mz-vis-locked button {
+  pointer-events: none !important;
+}
+/* الصف المقفول بيقفل التعديل، مش عين الإخفاء المحلية:
+   العين دي بتغيّر عرض الشاشة بس، وبتفضل شغالة على كل تليفون */
+.mz-vis-locked .mz-eye:not(.mz-vis-eye) {
+  pointer-events: auto !important;
+}
+.mz-vis-locked {
+  background: rgba(20, 26, 34, 0.035);
+  border-radius: 10px;
+}
+.mz-vis-bar > span {
+  width: 0 !important;
+  opacity: 0 !important;
+}
+.mz-vis-hide-line {
+  display: none !important;
+}
+.mz-vis-gone {
+  display: none !important;
+}
+.mz-vis-off {
+  display: none !important;
+}
+.mz-vis-note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.75;
+  color: rgba(20, 26, 34, 0.55);
+}
+.mz-vis-eye.is-hidden {
+  color: #a82a17;
+}
+.mz-vis-hint {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.75;
+  color: rgba(20, 26, 34, 0.55);
+}
+
+/* ---- النسخة الأوتوماتيك (auto.js) ---- */
+.mz-auto {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  margin: 10px 12px 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(20, 26, 34, 0.16);
+  background: #FBF7EC;
+  box-shadow: 0 2px 10px rgba(20, 26, 34, 0.06);
+}
+.mz-auto-t {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #141a22;
+}
+.mz-auto-b {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: rgba(20, 26, 34, 0.62);
+}
+.mz-auto-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.mz-auto-yes,
+.mz-auto-no {
+  appearance: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 11px;
+  cursor: pointer;
+}
+.mz-auto-yes {
+  border: 1.5px solid #1f5f5b;
+  background: #1f5f5b;
+  color: #faf8f6;
+}
+.mz-auto-no {
+  border: 1.5px solid rgba(20, 26, 34, 0.18);
+  background: transparent;
+  color: rgba(20, 26, 34, 0.7);
+}
+@media (prefers-color-scheme: dark) {
+  .mz-auto {
+    background: #1b1714;
+    border-color: rgba(250, 248, 246, 0.16);
+  }
+  .mz-auto-t { color: #f6efdd; }
+  .mz-auto-b { color: rgba(246, 239, 221, 0.62); }
+  .mz-auto-yes { border-color: #2f7d77; background: #2f7d77; color: #0f0d0b; }
+  .mz-auto-no { border-color: rgba(250, 248, 246, 0.2); color: rgba(246, 239, 221, 0.75); }
+}
+
+/* ---- تنبيه الفواتير (remind.js) ---- */
+.mz-remind {
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(20, 26, 34, 0.14);
+  background: #FBF7EC;
+}
+.mz-remind-t {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #141a22;
+}
+.mz-remind-s {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: rgba(20, 26, 34, 0.6);
+}
+.mz-remind-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mz-remind-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #141a22;
+}
+.mz-remind-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mz-remind-amt {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mz-remind-day {
+  font-size: 10.5px;
+  color: rgba(20, 26, 34, 0.55);
+}
+.mz-remind-row.is-late .mz-remind-day,
+.mz-remind-row.is-late .mz-remind-amt {
+  color: #a82a17;
+}
+.mz-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-inline-start: 6px;
+  font-size: 10px;
+  color: rgba(20, 26, 34, 0.45);
+}
+.mz-due-in {
+  width: 26px;
+  padding: 2px 0;
+  text-align: center;
+  font-family: inherit;
+  font-size: 10.5px;
+  color: #141a22;
+  background: rgba(20, 26, 34, 0.04);
+  border: 1px solid rgba(20, 26, 34, 0.16);
+  border-radius: 7px;
+}
+@media (prefers-color-scheme: dark) {
+  .mz-remind {
+    background: #1b1714;
+    border-color: rgba(250, 248, 246, 0.16);
+  }
+  .mz-remind-t { color: #f6efdd; }
+  .mz-remind-s { color: rgba(246, 239, 221, 0.6); }
+  .mz-remind-row { color: #f6efdd; }
+  .mz-remind-day { color: rgba(246, 239, 221, 0.55); }
+  .mz-due { color: rgba(246, 239, 221, 0.45); }
+  .mz-due-in { color: #f6efdd; background: rgba(250, 248, 246, 0.06); border-color: rgba(250, 248, 246, 0.18); }
+}
+
+/* ---- تقرير الشهر (report.js) ---- */
+.mz-rep { margin-top: 18px; }
+.mz-rep-sub { margin: 2px 0 10px; font-size: 11px; line-height: 1.7; color: rgba(20, 26, 34, 0.6); }
+.mz-rep-rows, .mz-rep-cats { list-style: none; margin: 0; padding: 0; }
+.mz-rep-row, .mz-rep-cat {
+  display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 8px;
+  padding: 7px 0; font-size: 12px; color: #141a22; border-bottom: 1px solid rgba(20, 26, 34, 0.07);
+}
+.mz-rep-head { font-size: 10px; font-weight: 700; color: rgba(20, 26, 34, 0.45); border-bottom: 1.5px solid rgba(20, 26, 34, 0.14); }
+.mz-rep-now, .mz-rep-before, .mz-rep-amt { font-variant-numeric: tabular-nums; font-weight: 700; }
+.mz-rep-before, .mz-rep-pct { color: rgba(20, 26, 34, 0.5); font-weight: 600; }
+.mz-rep-diff { font-size: 10.5px; color: rgba(20, 26, 34, 0.55); min-width: 54px; text-align: end; }
+.mz-rep-h { margin: 16px 0 6px; font-size: 12px; font-weight: 700; color: #141a22; }
+.mz-rep-cat { grid-template-columns: 1fr 90px auto auto; }
+.mz-rep-bar { display: block; height: 6px; border-radius: 4px; background: rgba(20, 26, 34, 0.08); overflow: hidden; }
+.mz-rep-bar > span { display: block; height: 100%; background: #2f7d77; border-radius: 4px; }
+.mz-rep-empty { padding: 8px 0; font-size: 11.5px; color: rgba(20, 26, 34, 0.55); }
+@media (prefers-color-scheme: dark) {
+  .mz-rep-row, .mz-rep-cat { color: #f6efdd; border-bottom-color: rgba(250, 248, 246, 0.08); }
+  .mz-rep-sub, .mz-rep-empty { color: rgba(246, 239, 221, 0.6); }
+  .mz-rep-head { color: rgba(246, 239, 221, 0.45); border-bottom-color: rgba(250, 248, 246, 0.16); }
+  .mz-rep-before, .mz-rep-pct, .mz-rep-diff { color: rgba(246, 239, 221, 0.55); }
+  .mz-rep-h { color: #f6efdd; }
+  .mz-rep-bar { background: rgba(250, 248, 246, 0.1); }
+  .mz-rep-bar > span { background: #4f9d96; }
+}
+
+/* ======================================================================
+   صقل الشكل: اتجاه الأرقام، أعمدة سجل المصروف، وضوح التجاوز، توحيد الأزرار
+   ====================================================================== */
+
+/* ---- 1) الأرقام والنسب: عزل الاتجاه عشان تظهر 9% مش %9 ---- */
+/* النسبة اللي فيها كسر (28.28) كانت بتتقص عند علامة النسبة */
+main .bud-cat-row .bud-pct-input {
+  width: 58px;
+}
+main .bud-pct {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+main .bud-pct .bud-unit {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+main .bud-spend-sum[data-pct]::after {
+  content: attr(data-pct);
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.sph-pct {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 2) سجل المصروف: أعمدة ثابتة (البند | صرفت | فاضل | النسبة) ---- */
+main .bud-spend-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: baseline;
+  column-gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+/* اسم البند في سطر المصروف: كان بيتقص لصفر على شاشة ضيقة، فالاسم كان بيختفي
+   والأرقام بس اللي بتفضل. الاسم بياخد عرضه الأول، والأرقام بتنزل سطر تحته لو المساحة ضاقت. */
+main .bud-spend-top {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+main .bud-spend-sum {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+main .bud-spend-sum .bsp-name {
+  flex: 1 1 9em;
+  min-width: 9em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+main .bud-spend-sum .bsp-cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+main .bud-spend-sum .bsp-cell bdi {
+  min-width: 4.4em;
+  text-align: end;
+}
+main .bud-spend-sum .bsp-lab {
+  font-size: 11px;
+  opacity: 0.62;
+  min-width: 2.9em;
+  text-align: end;
+}
+main .bud-spend-sum .bsp-over bdi {
+  color: #a82a17;
+  font-weight: 700;
+}
+
+/* ---- 3) البند اللي اتعدى: 0% في الكورة، والزيادة رقم أحمر لوحده ---- */
+.sph-pct.over {
+  color: #ffffff;
+  background: #a82a17;
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+.sph-amt.over,
+.sph-item.sph-over .sph-meta.over {
+  color: #a82a17;
+  font-weight: 700;
+}
+
+/* ---- 4) أزرار "ضيف" بشكل واحد ---- */
+main .bud-add .bud-add-go,
+main .bud-empty {
+  min-height: 44px;
+  border-radius: 12px;
+  font-family: "Tajawal", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+main .bud-add .bud-add-go {
+  padding: 0 16px;
+}
+main .bud-empty {
+  padding: 12px 14px;
+  border: 1.5px dashed rgba(20, 26, 34, 0.3);
+  justify-content: center;
+}
+.sph-add .sph-name {
+  font-family: "Tajawal", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (prefers-color-scheme: dark) {
+  main .bud-spend-sum .bsp-over bdi,
+  .sph-amt.over,
+  .sph-item.sph-over .sph-meta.over {
+    color: #ff8f79;
+  }
+  .sph-pct.over {
+    background: #d9603f;
+    color: #14110e;
+  }
+  main .bud-empty {
+    border-color: rgba(246, 239, 221, 0.32);
+  }
+}
+
+/* ---- معنى خانة النسبة على كل تليفون ---- */
+.mz-col-label {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: rgba(20, 26, 34, 0.55);
+  text-align: start;
+}
+.mz-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 3.2em;
+  font-family: "Tajawal", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(20, 26, 34, 0.75);
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  .mz-col-label { color: rgba(246, 239, 221, 0.55); }
+  .mz-share { color: rgba(246, 239, 221, 0.8); }
+}
+
+/* ---- سجل المصروف: سطر واحد بيتكسر لوحده زي الأصل ----
+   الأعمدة الثابتة كانت بتزحم اسم البند لحد ما عرضه يوصل صفر على شاشة التليفون،
+   فالاسم كان بيختفي والأرقام بس اللي بتفضل. هنا السطر نص عادي بيتكسر. */
+main .bud-spend-top { flex-wrap: nowrap; }
+main .bud-spend-sum {
+  display: block;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.7;
+}
+main .bud-spend-sum .bsp-name,
+main .bud-spend-sum .bsp-cell,
+main .bud-spend-sum .bsp-cell bdi,
+main .bud-spend-sum .bsp-lab {
+  display: inline;
+  min-width: 0;
+  flex: 0 0 auto;
+  overflow: visible;
+  white-space: normal;
+}
+main .bud-spend-sum .bsp-name { font-weight: 600; }
+main .bud-spend-sum .bsp-name::after { content: ':'; }
+main .bud-spend-sum .bsp-cell + .bsp-cell::before { content: ' · '; }
+main .bud-spend-sum .bsp-cell bdi { font-weight: 700; }
+main .bud-spend-sum .bsp-lab { font-size: 12px; opacity: 0.62; }
+/* مسافات بين الأجزاء: السطور بقت نص واحد فالأجزاء كانت بتلزق في بعضها */
+main .bud-spend-sum .bsp-name { font-size: 13px; }
+main .bud-spend-sum .bsp-cell .bsp-lab { margin-inline-start: 5px; }
+main .bud-spend-sum .bsp-cell bdi { margin-inline-start: 4px; font-size: 13px; }
+main .bud-spend-sum[data-pct]::after { content: ' · ' attr(data-pct); margin-inline-start: 2px; font-size: 12px; }
