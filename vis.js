@@ -187,6 +187,9 @@
     var s = state();
     if (!s) return;
     var isAdmin = admin();
+    var stat0 = null;
+    try { stat0 = (S() && S().status) ? S().status() : null; } catch (e) { stat0 = null; }
+    try { document.body.classList.toggle('mz-alone', !(stat0 && (stat0.room || stat0.secret))); } catch (e) { }
     var h = hid();
     var b = budget();
     var incomeH = !!h.income;
@@ -206,6 +209,8 @@
       gls.forEach(function (r, i) { if (gIds[i]) ensureEye(r, 'goals', gIds[i], (h.goals || {})[gIds[i]]); });
       uncoverAll();
       qa('.mz-share').forEach(function (x) { x.parentNode && x.parentNode.removeChild(x); });
+      qa('li.bud-cat-row .bud-pct').forEach(function (c) { c.classList.remove('mz-vis-gone'); });
+      qa('li.bud-cat-row .bud-detail').forEach(function (d) { d.classList.remove('mz-vis-gone'); });
       columnLabel('\u0627\u0644\u0646\u0633\u0628\u0629 \u062F\u064A \u0646\u0633\u0628\u0629 \u0645\u0646 \u0627\u0644\u062F\u062E\u0644 \u0628\u0639\u062F \u0627\u0644\u062B\u0627\u0628\u062A');
       hint(true);
       return;
@@ -223,8 +228,24 @@
     var inRoom = !!(stat && (stat.room || stat.secret));
     var strip = !!raw && inRoom;
     if (!strip) { uncoverAll(); hint(false); columnLabel('\u0627\u0644\u0646\u0633\u0628\u0629 \u062F\u064A \u0646\u0633\u0628\u0629 \u0645\u0646 \u0627\u0644\u062F\u062E\u0644 \u0628\u0639\u062F \u0627\u0644\u062B\u0627\u0628\u062A'); }
+    qa('li.bud-cat-row .bud-pct').forEach(function (c) { c.classList.remove('mz-vis-gone'); });
+    qa('li.bud-cat-row .bud-detail').forEach(function (d) { d.classList.remove('mz-vis-gone'); });
     applyMask(h, strip ? true : incomeH, b, s, strip);
-    if (inRoom) { catShare(); columnLabel('\u0627\u0644\u0646\u0633\u0628\u0629 \u062F\u064A \u0627\u0644\u0644\u064A \u0627\u062A\u0635\u0631\u0641 \u0645\u0646 \u0645\u0628\u0644\u063A \u0627\u0644\u0628\u0646\u062F'); }
+    if (inRoom) {
+      // التليفون التاني: اسم البند والمبلغ وبس، مفيش نسبة خالص
+      qa('li.bud-cat-row .bud-pct').forEach(function (c) { c.classList.add('mz-vis-gone'); });
+      qa('li.bud-cat-row .bud-detail').forEach(function (d) { d.classList.add('mz-vis-gone'); });
+      qa('.mz-share').forEach(function (x) { x.parentNode && x.parentNode.removeChild(x); });
+      // التليفون التاني مفيهوش نسب، فالعنوان مايقولش "النسب والمبالغ"
+      qa('main p, main h2, main h3, main span, main div').forEach(function (el) {
+        if (el.children.length) return;
+        var tx = el.textContent || '';
+        if (tx.indexOf('\u0639\u062f\u0651\u0644 \u0627\u0644\u0646\u0633\u0628 \u0648\u0627\u0644\u0645\u0628\u0627\u0644\u063a') < 0) return;
+        el.textContent = tx.replace('\u0639\u062f\u0651\u0644 \u0627\u0644\u0646\u0633\u0628 \u0648\u0627\u0644\u0645\u0628\u0627\u0644\u063a', '\u0639\u062f\u0651\u0644 \u0627\u0644\u0645\u0628\u0627\u0644\u063a');
+      });
+      var lbl0 = q('.mz-col-label');
+      if (lbl0 && lbl0.parentNode) lbl0.parentNode.removeChild(lbl0);
+    }
   }
 
   // التليفون التاني: النسبة اللي في خانة البند معناها "صرفت كام من مبلغ البند"،

@@ -1058,8 +1058,21 @@ main .bud-spend-sum {
   column-gap: 10px;
   font-variant-numeric: tabular-nums;
 }
-main .bud-spend-sum .bsp-name {
+/* اسم البند في سطر المصروف: كان بيتقص لصفر على شاشة ضيقة، فالاسم كان بيختفي
+   والأرقام بس اللي بتفضل. الاسم بياخد عرضه الأول، والأرقام بتنزل سطر تحته لو المساحة ضاقت. */
+main .bud-spend-top {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+main .bud-spend-sum {
+  flex: 1 1 auto;
   min-width: 0;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+main .bud-spend-sum .bsp-name {
+  flex: 1 1 9em;
+  min-width: 9em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1160,4 +1173,129 @@ main .bud-empty {
 @media (prefers-color-scheme: dark) {
   .mz-col-label { color: rgba(246, 239, 221, 0.55); }
   .mz-share { color: rgba(246, 239, 221, 0.8); }
+}
+
+/* ---- سجل المصروف: سطر واحد بيتكسر لوحده زي الأصل ----
+   الأعمدة الثابتة كانت بتزحم اسم البند لحد ما عرضه يوصل صفر على شاشة التليفون،
+   فالاسم كان بيختفي والأرقام بس اللي بتفضل. هنا السطر نص عادي بيتكسر. */
+main .bud-spend-top { flex-wrap: nowrap; }
+main .bud-spend-sum {
+  display: block;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.7;
+}
+main .bud-spend-sum .bsp-name,
+main .bud-spend-sum .bsp-cell,
+main .bud-spend-sum .bsp-cell bdi,
+main .bud-spend-sum .bsp-lab {
+  display: inline;
+  min-width: 0;
+  flex: 0 0 auto;
+  overflow: visible;
+  white-space: normal;
+}
+main .bud-spend-sum .bsp-name { font-weight: 600; }
+main .bud-spend-sum .bsp-name::after { content: ':'; }
+main .bud-spend-sum .bsp-cell + .bsp-cell::before { content: ' · '; }
+main .bud-spend-sum .bsp-cell bdi { font-weight: 700; }
+main .bud-spend-sum .bsp-lab { font-size: 12px; opacity: 0.62; }
+/* مسافات بين الأجزاء: السطور بقت نص واحد فالأجزاء كانت بتلزق في بعضها */
+main .bud-spend-sum .bsp-name { font-size: 13px; }
+main .bud-spend-sum .bsp-cell .bsp-lab { margin-inline-start: 5px; }
+main .bud-spend-sum .bsp-cell bdi { margin-inline-start: 4px; font-size: 13px; }
+main .bud-spend-sum[data-pct]::after { content: ' · ' attr(data-pct); margin-inline-start: 2px; font-size: 12px; }
+
+/* ======================================================================
+   صف الحاجات الثابتة: سطرين بدل ما الكلام يتكسر كلمة كلمة
+   السطر الأول: علامة الدفع | اسم البند | يوم الاستحقاق | المبلغ | المسح
+   السطر الثاني: الحالة على عرض الصف كله، وشيب "مرة واحدة" على الطرف
+   ====================================================================== */
+main li.bud-row[data-id]:not(.bud-cat-row) {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto auto;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 2px;
+  padding: 10px 0;
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-tick {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-name {
+  display: contents;
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-name > .bud-name-input {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  padding-top: 0;
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-name > .bud-detail {
+  grid-column: 2 / span 3;
+  grid-row: 2;
+  justify-self: start;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+  line-height: 18px;
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-name > .bud-once-chip {
+  grid-column: 4;
+  grid-row: 3;
+  justify-self: end;
+  align-self: center;
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 10px;
+  line-height: 1.3;
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .mz-due {
+  grid-column: 2 / span 2;
+  grid-row: 3;
+  justify-self: start;
+  align-self: center;
+  margin: 0;
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-amount {
+  grid-column: 3;
+  grid-row: 1;
+  padding-top: 0;
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-amount .bud-amount-input {
+  width: 74px;
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-entry-del {
+  grid-column: 4;
+  grid-row: 1;
+  justify-self: end;
+}
+
+/* سطر المصروف: النص بياخد العرض كله والزرار ينزل سطره */
+main .bud-spend-top {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+main .bud-spend-sum {
+  flex: 1 1 100%;
+}
+
+/* العين (عين المشاركة وعين الإخفاء المحلية) بتظهر بس لما يكون في تليفون تاني
+   في الغرفة. لما يبقى لوحده على البرنامج مفيش عين على أي سطر. */
+body.mz-alone .mz-eye {
+  display: none !important;
+}
+
+/* اسم البند: الخط تحت الاسم يظهر وقت الكتابة بس، مش طول الوقت */
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-name > .bud-name-input {
+  border-bottom-color: transparent;
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-name > .bud-name-input:focus {
+  border-bottom-color: var(--bud-accent);
 }
