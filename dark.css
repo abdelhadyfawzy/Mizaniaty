@@ -1,7 +1,9 @@
 /* ==========================================================================
    أول الشهر — dark.css — الوضع الليلي
-   نسخة غامقة من نفس الهوية، مش عكس ألوان: أرضية رملية غامقة، كروت أغمق،
-   حبر كريمي، نفس الأزرق السايل. كل القواعد هنا جوه @media (prefers-color-scheme: dark)
+   مش صفحة سودة ونص عليها: أربع طبقات واضحة (صفحة ← كارت ← صف ← حقل)،
+   فواصل خطوط شعرية بدل التباين العالي، لون واحد للتأكيد (أزرق #4fd39a)
+   بيتستخدم في الأرقام والتركيز والزرار الأساسي بس، والأخضر/الأصفر/الأحمر
+   للحالة. كل القواعد هنا جوه @media (prefers-color-scheme: dark)
    فمابتلمسش الوضع الفاتح. لو ضفت لون جديد في theme.css، ضيف نظيره هنا.
    ========================================================================== */
 /* أول الشهر — الوضع الليلي: نسخة غامقة من نفس الهوية
@@ -14,35 +16,35 @@
 
   html,
   body {
-    background: #14110e !important;
+    background: #0f1113 !important;
   }
   body {
     background-image: none !important;
   }
 
   main.file-card {
-    --bud-accent: #2447d6;
-    --bud-accent-soft: #1b2450;
-    --bud-ink: #f3ebd8;
-    --bud-ink-2: rgba(243, 235, 216, 0.68);
-    --bud-ink-3: rgba(243, 235, 216, 0.48);
-    --bud-surface: #241f1b;
-    --bud-surface-2: #1c1815;
-    --bud-line: rgba(243, 235, 216, 0.16);
-    --bud-green: #4fd48c;
+    --bud-accent: #4fd39a;
+    --bud-accent-soft: #12352a;
+    --bud-ink: #e9edf1;
+    --bud-ink-2: rgba(233, 237, 241, 0.68);
+    --bud-ink-3: rgba(233, 237, 241, 0.48);
+    --bud-surface: #12171b;
+    --bud-surface-2: #0f1113;
+    --bud-line: rgba(233, 237, 241, 0.11);
+    --bud-green: #52d68e;
     --bud-green-soft: #12291b;
-    --bud-amber: #e2a93e;
+    --bud-amber: #e6b352;
     --bud-amber-soft: #2a2114;
-    --bud-red: #ff8a73;
+    --bud-red: #ff8f79;
     --bud-red-soft: #2b1512;
     --bud-shadow: none;
     --bud-shadow-lift: none;
-    --ds-ink: #f3ebd8;
-    --ds-ink-2: rgba(243, 235, 216, 0.68);
-    --ds-ink-3: rgba(243, 235, 216, 0.48);
-    --ds-page: #14110e;
-    background: #1c1815;
-    color: #f3ebd8;
+    --ds-ink: #e9edf1;
+    --ds-ink-2: rgba(233, 237, 241, 0.68);
+    --ds-ink-3: rgba(233, 237, 241, 0.48);
+    --ds-page: #0f1113;
+    background: #0f1113;
+    color: #e9edf1;
   }
 
   /* ---------- النصوص ---------- */
@@ -60,14 +62,14 @@
   main .mz-goal-name,
   main .mz-goal-nums b,
   main .mz-goal-left b {
-    color: #f3ebd8;
+    color: #e9edf1;
   }
 
   main .bud-value {
-    color: #8ca5ff;
+    color: #4fd39a;
   }
   main .bud-big b {
-    color: #8ca5ff;
+    color: #4fd39a;
   }
 
   main .file-intro,
@@ -90,12 +92,12 @@
   main .mz-goal-save-label,
   main .mz-goal-unit,
   main .mz-goal-nums {
-    color: rgba(243, 235, 216, 0.66);
+    color: rgba(233, 237, 241, 0.66);
   }
 
   main .bud-row[data-done] .bud-title,
   main .bud-row[data-done] .bud-input {
-    color: rgba(243, 235, 216, 0.4);
+    color: rgba(233, 237, 241, 0.4);
   }
   main .bud-row[data-done] .bud-detail {
     opacity: 0.5;
@@ -103,54 +105,54 @@
 
   /* ---------- الأسطح والحدود ---------- */
   main .file-fact {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.34);
-    color: #f3ebd8;
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.20);
+    color: #e9edf1;
   }
   main .bud-rows {
     border-color: transparent;
   }
   main .bud-row {
-    border-top-color: rgba(243, 235, 216, 0.12);
+    border-top-color: rgba(233, 237, 241, 0.09);
   }
   main .bud-input {
-    color: #f3ebd8;
-    border-bottom-color: rgba(243, 235, 216, 0.3);
+    color: #e9edf1;
+    border-bottom-color: rgba(233, 237, 241, 0.18);
   }
   main .bud-input:focus {
-    border-bottom-color: #8ca5ff;
+    border-bottom-color: #4fd39a;
   }
   main .bud-input::placeholder {
-    color: rgba(243, 235, 216, 0.36);
+    color: rgba(233, 237, 241, 0.36);
   }
 
   main .bud-tick .bud-mark {
-    border-color: rgba(243, 235, 216, 0.42);
-    background: #241f1b;
-    color: #241f1b;
+    border-color: rgba(233, 237, 241, 0.42);
+    background: #12171b;
+    color: #12171b;
   }
   main .bud-tick[aria-pressed="true"] .bud-mark {
-    background: #4fd48c;
-    border-color: #4fd48c;
+    background: #52d68e;
+    border-color: #52d68e;
     color: #0e1f16;
     box-shadow: none;
   }
 
   main .bud-total {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.22);
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.14);
   }
   main .bud-total-row.bud-big {
-    border-top-color: rgba(243, 235, 216, 0.22);
+    border-top-color: rgba(233, 237, 241, 0.14);
   }
   main .bud-key {
-    color: #6fe0a2;
-    border-inline-start-color: #4fd48c;
+    color: #7ae5aa;
+    border-inline-start-color: #52d68e;
   }
 
   main .bud-daily {
     background: #12291b;
-    border-color: rgba(243, 235, 216, 0.22);
+    border-color: rgba(233, 237, 241, 0.14);
     color: #8fe3b0;
   }
   main .bud-daily b {
@@ -170,333 +172,346 @@
 
   main .bud-chip,
   main .bud-spend-btn {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.28);
-    color: #f3ebd8;
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.17);
+    color: #e9edf1;
   }
   main .bud-spend-btn:active {
-    background: #f3ebd8;
-    color: #14110e;
+    background: #e9edf1;
+    color: #0f1113;
   }
 
   main .bud-bar {
-    background: rgba(243, 235, 216, 0.16);
+    background: rgba(233, 237, 241, 0.11);
     border-color: transparent;
   }
   main .bud-spend {
-    border-top-color: rgba(243, 235, 216, 0.12);
+    border-top-color: rgba(233, 237, 241, 0.09);
   }
   main .bud-spend + .bud-spend {
     border-top-color: transparent;
   }
   main .bud-spend[data-state="ok"] .bud-spend-sum bdi:last-of-type {
-    color: #6fe0a2;
+    color: #7ae5aa;
   }
   main .bud-spend[data-state="warn"] .bud-spend-sum bdi:last-of-type {
-    color: #e2a93e;
+    color: #e6b352;
   }
   main .bud-spend[data-state="over"] .bud-spend-sum bdi:last-of-type {
-    color: #ff8a73;
+    color: #ff8f79;
   }
 
   main .bud-spend-panel {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.18);
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.12);
   }
   main .bud-spend-panel .bud-add {
-    border-color: rgba(243, 235, 216, 0.18);
+    border-color: rgba(233, 237, 241, 0.12);
   }
   main .bud-entries li {
-    border-top-color: rgba(243, 235, 216, 0.1);
-    color: rgba(243, 235, 216, 0.72);
+    border-top-color: rgba(233, 237, 241, 0.08);
+    color: rgba(233, 237, 241, 0.72);
   }
   main .bud-entry-del {
-    color: rgba(243, 235, 216, 0.34);
+    color: rgba(233, 237, 241, 0.20);
   }
 
   main .bud-empty {
-    border-color: rgba(243, 235, 216, 0.26);
+    border-color: rgba(233, 237, 241, 0.16);
     background: transparent;
-    color: rgba(243, 235, 216, 0.5);
+    color: rgba(233, 237, 241, 0.5);
   }
   main .bud-error {
-    color: #ff8a73;
+    color: #ff8f79;
   }
 
   main .bud-add {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.3);
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.18);
   }
   main .bud-add .bud-input {
     background: transparent;
-    border-bottom-color: rgba(243, 235, 216, 0.2);
-    color: #f3ebd8;
+    border-bottom-color: rgba(233, 237, 241, 0.13);
+    color: #e9edf1;
   }
   main .bud-add .bud-input::placeholder {
-    color: rgba(243, 235, 216, 0.34);
+    color: rgba(233, 237, 241, 0.20);
   }
   main .bud-add .bud-input:focus {
-    border-bottom-color: #8ca5ff;
+    border-bottom-color: #4fd39a;
   }
 
   /* أزرار الأساس: الحبر بقى كريمي */
   main .bud-add .bud-add-go,
   main .bud-add-go:not(:disabled) {
-    background: #f3ebd8 !important;
-    border-color: #f3ebd8 !important;
-    color: #14110e !important;
+    background: #e9edf1 !important;
+    border-color: #e9edf1 !important;
+    color: #0f1113 !important;
   }
   main .bud-add .bud-add-go:disabled,
   main .bud-add-go:disabled {
-    background: #241f1b !important;
-    border-color: rgba(243, 235, 216, 0.14) !important;
-    color: rgba(243, 235, 216, 0.3) !important;
+    background: #12171b !important;
+    border-color: rgba(233, 237, 241, 0.10) !important;
+    color: rgba(233, 237, 241, 0.18) !important;
   }
   main .bud-save {
-    background: #f3ebd8 !important;
-    border-color: #f3ebd8 !important;
-    color: #14110e !important;
+    background: #e9edf1 !important;
+    border-color: #e9edf1 !important;
+    color: #0f1113 !important;
   }
   main .bud-reset {
     background: transparent !important;
-    border-color: rgba(243, 235, 216, 0.3) !important;
-    color: #f3ebd8 !important;
+    border-color: rgba(233, 237, 241, 0.18) !important;
+    color: #e9edf1 !important;
   }
   main .bud-fab {
-    background: #2447d6;
-    border-color: rgba(243, 235, 216, 0.3);
+    background: #2c4fd8;
+    border-color: rgba(233, 237, 241, 0.18);
     color: #ffffff;
   }
   main .bud-saved .bud-link {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.18);
-    color: rgba(243, 235, 216, 0.6);
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.12);
+    color: rgba(233, 237, 241, 0.6);
   }
   main .bud-store,
   main .bud-store[data-usable],
   main.file-card .bud-store,
   main.file-card .bud-store[data-usable] {
-    background: #241f1b;
-    color: #f3ebd8;
+    background: #12171b;
+    color: #e9edf1;
   }
 
   /* ---------- شريط الشهور ---------- */
   main .bud-months {
-    background: #1c1815;
+    background: #0f1113;
   }
   main .bud-months .bud-month {
-    border-color: rgba(243, 235, 216, 0.3);
+    border-color: rgba(233, 237, 241, 0.18);
     background: transparent;
-    color: rgba(243, 235, 216, 0.66);
+    color: rgba(233, 237, 241, 0.66);
   }
   main .bud-months .bud-month[aria-selected="true"] {
-    background: #f3ebd8;
-    border-color: #f3ebd8;
-    color: #14110e;
+    background: #e9edf1;
+    border-color: #e9edf1;
+    color: #0f1113;
   }
   main .bud-months .bud-month:focus-visible {
-    outline-color: #8ca5ff;
+    outline-color: #4fd39a;
   }
   main .bud-months .bud-month-add {
-    color: #f3ebd8;
+    color: #e9edf1;
   }
   .sph-tab {
-    border-color: rgba(243, 235, 216, 0.3);
-    color: rgba(243, 235, 216, 0.62);
+    border-color: rgba(233, 237, 241, 0.18);
+    color: rgba(233, 237, 241, 0.62);
   }
   .sph-tab.is-on {
-    background: #f3ebd8;
-    border-color: #f3ebd8;
-    color: #14110e;
+    background: #e9edf1;
+    border-color: #e9edf1;
+    color: #0f1113;
   }
 
   /* ---------- الهيرو ---------- */
   main .sph-hero {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.24);
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.15);
   }
   .hero-meta {
-    border-top-color: rgba(243, 235, 216, 0.14);
+    border-top-color: rgba(233, 237, 241, 0.10);
   }
 
   /* ---------- الكرات ---------- */
   main .sph {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.3);
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.18);
   }
   main .sph-empty {
-    fill: #241f1b;
+    fill: #12171b;
+  }
+  /* الكورات: أخضر الأكسنت بدل الأزرق، واللمعة تخف */
+  main .sph svg linearGradient stop:first-child {
+    stop-color: #3aa87c;
+  }
+  main .sph svg linearGradient stop:last-child {
+    stop-color: #1f6d4f;
+  }
+  main .sph svg .wave path[fill="#3B54A4"] {
+    fill: #2a8f68;
+  }
+  main .sph svg ellipse {
+    opacity: 0.4;
   }
   .sph-pct.dark {
-    color: rgba(243, 235, 216, 0.66);
+    color: rgba(233, 237, 241, 0.66);
   }
   .sph-pct.light {
     color: #ffffff;
   }
   main .sph-add .sph {
-    border-color: rgba(243, 235, 216, 0.32);
+    border-color: rgba(233, 237, 241, 0.19);
   }
   .sph-add .plus {
-    color: #8ca5ff;
+    color: #4fd39a;
   }
   .sph-add .sph-name {
-    color: rgba(243, 235, 216, 0.6);
+    color: rgba(233, 237, 241, 0.6);
   }
   main .sph-editbtn {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.3);
-    color: #f3ebd8;
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.18);
+    color: #e9edf1;
   }
 
   /* ---------- سطر حالة التقسيمة ---------- */
   main .bud-split-state {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.18);
-    color: rgba(243, 235, 216, 0.72);
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.12);
+    color: rgba(233, 237, 241, 0.72);
   }
   main .bud-split-state[data-state="ok"] {
-    color: #6fe0a2;
+    color: #7ae5aa;
     border-color: rgba(79, 212, 140, 0.4);
   }
   main .bud-split-state[data-state="warn"] {
-    color: #ff8a73;
+    color: #ff8f79;
     border-color: rgba(255, 138, 115, 0.4);
   }
 
   /* ---------- المستهدف ---------- */
   main .mz-goal {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.18);
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.12);
   }
   main .mz-goal-name:focus {
-    border-bottom-color: rgba(243, 235, 216, 0.3);
+    border-bottom-color: rgba(233, 237, 241, 0.18);
   }
   main .mz-goal-del {
-    border-color: rgba(243, 235, 216, 0.2);
-    color: rgba(243, 235, 216, 0.6);
+    border-color: rgba(233, 237, 241, 0.13);
+    color: rgba(233, 237, 241, 0.6);
   }
   main .mz-goal-del.ask {
-    border-color: #ff8a73;
-    color: #ff8a73;
+    border-color: #ff8f79;
+    color: #ff8f79;
   }
   main .mz-goal-bar {
-    background: rgba(243, 235, 216, 0.16);
+    background: rgba(233, 237, 241, 0.11);
   }
   main .mz-goal[data-state="done"] .mz-goal-bar span {
-    background: #4fd48c;
+    background: #52d68e;
   }
   main .mz-goal-save {
-    border-top-color: rgba(243, 235, 216, 0.12);
+    border-top-color: rgba(233, 237, 241, 0.09);
   }
   main .mz-goal-pct,
   main .mz-goal-amt,
   main .mz-goal-target-in,
   main .mz-goal-add-name,
   main .mz-goal-add-target {
-    background: #1c1815;
-    border-color: rgba(243, 235, 216, 0.2);
-    color: #f3ebd8;
+    background: #0f1113;
+    border-color: rgba(233, 237, 241, 0.13);
+    color: #e9edf1;
   }
   main .mz-goal-pct::placeholder,
   main .mz-goal-amt::placeholder,
   main .mz-goal-add-name::placeholder,
   main .mz-goal-add-target::placeholder {
-    color: rgba(243, 235, 216, 0.34);
+    color: rgba(233, 237, 241, 0.20);
   }
   main .mz-goal-add-go {
-    background: #f3ebd8;
-    border-color: #f3ebd8;
-    color: #14110e;
+    background: #e9edf1;
+    border-color: #e9edf1;
+    color: #0f1113;
   }
   main .mz-goal-empty {
-    border-color: rgba(243, 235, 216, 0.28);
-    color: rgba(243, 235, 216, 0.6);
+    border-color: rgba(233, 237, 241, 0.17);
+    color: rgba(233, 237, 241, 0.6);
   }
 
   /* ---------- صف القفل داخل الصفحة ---------- */
   main .mz-ctl {
-    border-top-color: rgba(243, 235, 216, 0.14);
+    border-top-color: rgba(233, 237, 241, 0.10);
   }
   main .mz-ctl-label {
-    color: rgba(243, 235, 216, 0.55);
+    color: rgba(233, 237, 241, 0.55);
   }
   main .mz-ctl button {
-    border-color: rgba(243, 235, 216, 0.3);
-    color: #f3ebd8;
+    border-color: rgba(233, 237, 241, 0.18);
+    color: #e9edf1;
   }
   main .mz-ctl button:active {
-    background: #f3ebd8;
-    color: #14110e;
+    background: #e9edf1;
+    color: #0f1113;
   }
 
   /* ---------- شاشة القفل ---------- */
   #mz-lock {
-    background: #14110e;
-    color: #f3ebd8;
+    background: #0f1113;
+    color: #e9edf1;
   }
   #mz-lock .mz-sub {
-    color: rgba(243, 235, 216, 0.55);
+    color: rgba(233, 237, 241, 0.55);
   }
   #mz-lock .mz-dot {
-    border-color: rgba(243, 235, 216, 0.45);
+    border-color: rgba(233, 237, 241, 0.45);
   }
   #mz-lock .mz-dot.on {
-    background: #f3ebd8;
-    border-color: #f3ebd8;
+    background: #e9edf1;
+    border-color: #e9edf1;
   }
   #mz-lock .mz-err {
-    color: #ff8a73;
+    color: #ff8f79;
   }
   #mz-lock .mz-err.quiet {
-    color: rgba(243, 235, 216, 0.5);
+    color: rgba(233, 237, 241, 0.5);
   }
   #mz-lock .mz-key {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.34);
-    color: #f3ebd8;
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.20);
+    color: #e9edf1;
   }
   #mz-lock .mz-key:active {
-    background: #f3ebd8;
-    color: #14110e;
+    background: #e9edf1;
+    color: #0f1113;
   }
   #mz-lock .mz-key.small {
     background: transparent;
-    border-color: rgba(243, 235, 216, 0.24);
-    color: rgba(243, 235, 216, 0.7);
+    border-color: rgba(233, 237, 241, 0.15);
+    color: rgba(233, 237, 241, 0.7);
   }
   #mz-lock .mz-key.small:active {
-    background: #f3ebd8;
-    color: #14110e;
+    background: #e9edf1;
+    color: #0f1113;
   }
   #mz-lock .mz-key.ghost {
     background: transparent;
     border-color: transparent;
   }
   #mz-lock .mz-link {
-    color: rgba(243, 235, 216, 0.6);
+    color: rgba(233, 237, 241, 0.6);
   }
   #mz-lock .mz-link:active {
-    color: #f3ebd8;
+    color: #e9edf1;
   }
   #mz-lock .mz-panel {
-    background: #241f1b;
-    border-color: rgba(243, 235, 216, 0.34);
+    background: #12171b;
+    border-color: rgba(233, 237, 241, 0.20);
   }
   #mz-lock .mz-panel p,
   #mz-lock .mz-panel .mz-steps {
-    color: rgba(243, 235, 216, 0.74);
+    color: rgba(233, 237, 241, 0.74);
   }
   #mz-lock .mz-panel p b {
-    color: #f3ebd8;
+    color: #e9edf1;
   }
   #mz-lock .mz-btn {
-    background: #f3ebd8;
-    border-color: #f3ebd8;
-    color: #14110e;
+    background: #e9edf1;
+    border-color: #e9edf1;
+    color: #0f1113;
   }
   #mz-lock .mz-btn.ghost {
-    background: #1c1815;
-    color: #f3ebd8;
+    background: #0f1113;
+    color: #e9edf1;
   }
   #mz-lock .mz-btn.danger {
     background: #c0392b;
@@ -506,134 +521,285 @@
 
   /* ---------- بند زاد عن مبلغه + سطر الكورات ---------- */
   .sph-legend {
-    color: rgba(243, 235, 216, 0.6);
+    color: rgba(233, 237, 241, 0.6);
   }
   .sph-item.sph-over .sph {
-    border-color: #ff8a73;
+    border-color: #ff8f79;
     box-shadow: 0 0 0 3px rgba(255, 138, 115, 0.18);
   }
   .sph-item.sph-over .sph-amt,
   .sph-item.sph-over .sph-meta {
-    color: #ff8a73;
+    color: #ff8f79;
   }
 
   /* ---------- بنود مرة واحدة ---------- */
   .bud-once-chip {
-    border-color: rgba(243, 235, 216, 0.3);
-    color: rgba(243, 235, 216, 0.6);
+    border-color: rgba(233, 237, 241, 0.18);
+    color: rgba(233, 237, 241, 0.6);
   }
   .bud-once-chip[aria-pressed="true"] {
-    background: #f3ebd8;
-    border-color: #f3ebd8;
-    color: #14110e;
+    background: #e9edf1;
+    border-color: #e9edf1;
+    color: #0f1113;
   }
   .bud-row.bud-once {
-    border-inline-start-color: rgba(140, 165, 255, 0.6);
+    border-inline-start-color: rgba(79, 211, 154, 0.55);
   }
 
   /* ---------- نسخة احتياطية ---------- */
   .mz-backup {
-    border-top-color: rgba(243, 235, 216, 0.14);
+    border-top-color: rgba(233, 237, 241, 0.10);
   }
   .mz-backup-title {
-    color: #f3ebd8;
+    color: #e9edf1;
   }
   .mz-backup-cap {
-    color: rgba(243, 235, 216, 0.6);
+    color: rgba(233, 237, 241, 0.6);
   }
   .mz-backup-btn {
-    border-color: rgba(243, 235, 216, 0.3);
-    color: #f3ebd8;
+    border-color: rgba(233, 237, 241, 0.18);
+    color: #e9edf1;
   }
   .mz-backup-btn.solid {
-    background: #f3ebd8;
-    border-color: #f3ebd8;
-    color: #14110e;
+    background: #e9edf1;
+    border-color: #e9edf1;
+    color: #0f1113;
   }
   .mz-backup-msg {
-    color: #6fe0a2;
+    color: #7ae5aa;
   }
   .mz-backup-msg.bad {
-    color: #ff8a73;
+    color: #ff8f79;
   }
   .mz-backup-ask {
-    color: rgba(243, 235, 216, 0.72);
+    color: rgba(233, 237, 241, 0.72);
   }
   .mz-sync-input {
-    border-color: rgba(243, 235, 216, 0.22);
-    background: rgba(243, 235, 216, 0.05);
-    color: #f3ebd8;
+    border-color: rgba(233, 237, 241, 0.14);
+    background: rgba(233, 237, 241, 0.05);
+    color: #e9edf1;
   }
   .mz-sync-status {
-    color: rgba(243, 235, 216, 0.6);
+    color: rgba(233, 237, 241, 0.6);
   }
   .mz-sync-status.ok {
-    color: #6fe0a2;
+    color: #7ae5aa;
   }
   .mz-sync-status.warn {
-    color: #ff8a73;
+    color: #ff8f79;
   }
   .mz-sync-note {
-    color: rgba(243, 235, 216, 0.5);
+    color: rgba(233, 237, 241, 0.5);
   }
   .mz-sync-banner {
     background: rgba(255, 138, 115, 0.09);
     border-color: rgba(255, 138, 115, 0.26);
   }
   .mz-sync-banner-text {
-    color: #ff8a73;
+    color: #ff8f79;
   }
   .mz-sync-room {
-    color: rgba(243, 235, 216, 0.5);
+    color: rgba(233, 237, 241, 0.5);
   }
   .mz-sync-gate {
     background: rgba(255, 138, 115, 0.09);
     border-color: rgba(255, 138, 115, 0.26);
   }
   .mz-sync-gate-title {
-    color: #ff8a73;
+    color: #ff8f79;
   }
   .mz-sync-gate-text {
-    color: rgba(243, 235, 216, 0.75);
+    color: rgba(233, 237, 241, 0.75);
   }
   .mz-backup-btn.ghost {
     border-color: transparent;
     background: transparent;
-    color: rgba(243, 235, 216, 0.55);
+    color: rgba(233, 237, 241, 0.55);
   }
   .mz-eye,
   .mz-vis-eye {
-    color: rgba(243, 235, 216, 0.5);
+    color: rgba(233, 237, 241, 0.5);
   }
   .mz-eye:hover,
   .mz-vis-eye:hover,
   .mz-eye[aria-pressed="true"],
   .mz-vis-eye[aria-pressed="true"] {
-    color: #f3ebd8;
+    color: #e9edf1;
   }
   .mz-eye[aria-pressed="true"] {
-    background: rgba(243, 235, 216, 0.1);
+    background: rgba(233, 237, 241, 0.08);
   }
   @supports not (-webkit-text-security: disc) {
     html.mz-hide-income .bud-amount:has(> input[aria-label="الدخل الشهري"])::after {
-      color: rgba(243, 235, 216, 0.75);
+      color: rgba(233, 237, 241, 0.75);
     }
   }
 
   .mz-vis-hid::after {
-    color: var(--mz-dot, #f3ebd8);
-    -webkit-text-fill-color: var(--mz-dot, #f3ebd8);
+    color: var(--mz-dot, #e9edf1);
+    -webkit-text-fill-color: var(--mz-dot, #e9edf1);
   }
   .mz-vis-locked {
-    background: rgba(243, 235, 216, 0.05);
+    background: rgba(233, 237, 241, 0.05);
   }
   .mz-vis-note {
-    color: rgba(243, 235, 216, 0.5);
+    color: rgba(233, 237, 241, 0.5);
   }
   .mz-vis-eye.is-hidden {
-    color: #ff8a73;
+    color: #ff8f79;
   }
   .mz-vis-hint {
-    color: rgba(243, 235, 216, 0.5);
+    color: rgba(233, 237, 241, 0.5);
+  }
+
+  /* ==========================================================================
+     إطارات: سطح واحد، خطوط واضحة، وصفوف بتبديل خفيف
+     مفيش ظل خالص في الوضع الليلي: الفرق بين المستويات بيجي من خط 1px
+     ومن تبديل لون الصف، والأخضر هو لون التأكيد الوحيد.
+     ========================================================================== */
+  html,
+  body {
+    background: #0f1113 !important;
+    background-image: none !important;
+  }
+
+  main .bud-months {
+    background: #0f1113;
+    border-bottom: 1px solid #262d34;
+  }
+
+  /* الصفوف: فاصل 1px + تبديل خفيف على الصفوف الزوجية */
+  main .bud-row,
+  main .bud-spend,
+  main .bud-entries li,
+  .mz-backup,
+  main .mz-ctl,
+  .hero-meta,
+  main .bud-save {
+    border-top-color: #242b31;
+  }
+  main li.bud-row[data-id]:not(.bud-cat-row):nth-of-type(even) {
+    background: #141a1f;
+  }
+
+  /* الكروت والحقول: خط 1px، من غير ظل */
+  main .bud-total,
+  main .sph-hero,
+  main .sph,
+  main .mz-goal,
+  main .bud-split-state,
+  main .bud-spend-panel,
+  main .bud-add,
+  main .file-fact {
+    background: #12171b;
+    border-color: #2b333a;
+    box-shadow: none;
+  }
+  main .mz-goal-pct,
+  main .mz-goal-amt,
+  main .mz-goal-target-in,
+  main .mz-goal-add-name,
+  main .mz-goal-add-target,
+  .mz-sync-input {
+    background: #0b0f12;
+    border-color: #2b333a;
+  }
+  main .bud-input,
+  main .bud-add .bud-input {
+    border-bottom-color: #333c44;
+  }
+  main .bud-input:focus,
+  main .bud-add .bud-input:focus,
+  main .mz-goal-pct:focus,
+  main .mz-goal-amt:focus,
+  main .mz-goal-add-name:focus,
+  main .mz-goal-add-target:focus,
+  .mz-sync-input:focus {
+    border-color: #4fd39a;
+    border-bottom-color: #4fd39a;
+    outline-color: #4fd39a;
+  }
+
+  /* شرطة خضرا جانب عنوان كل قسم */
+  main .file-group-heading {
+    border-inline-start: 3px solid #4fd39a;
+    padding-inline-start: 9px;
+  }
+
+  /* الأرقام */
+  main .bud-big b,
+  main .bud-value {
+    color: #4fd39a;
+  }
+  main .bud-spend-sum bdi,
+  main .bud-entries b,
+  main .bud-total-row b {
+    color: #e9edf1;
+  }
+
+  /* زرار الإضافة: الأخضر المليان الوحيد */
+  main .bud-fab {
+    background: #12352a;
+    color: #8ff0bf;
+    border-color: #2f6f56;
+    box-shadow: none;
+  }
+
+  /* مكونات merge.css كانت دافية: نفس السطح البارد ونفس الحبر */
+  .mz-remind,
+  .mz-auto {
+    background: #12171b;
+    border-color: #2b333a;
+  }
+  .mz-remind-t,
+  .mz-remind-row,
+  .mz-auto-t,
+  .mz-rep-h,
+  .mz-rep-row,
+  .mz-rep-cat {
+    color: #e9edf1;
+  }
+  .mz-remind-s,
+  .mz-auto-b,
+  .mz-rep-sub,
+  .mz-rep-empty,
+  .mz-remind-day,
+  .mz-due,
+  .mz-rep-before,
+  .mz-rep-pct,
+  .mz-rep-diff,
+  .mz-rep-head {
+    color: rgba(233, 237, 241, 0.55);
+  }
+  .mz-due-in {
+    color: #e9edf1;
+    background: #0b0f12;
+    border-color: #2b333a;
+  }
+  .mz-rep-bar {
+    background: rgba(233, 237, 241, 0.09);
+  }
+  .mz-rep-bar > span {
+    background: #4fd39a;
+  }
+  .mz-auto-yes {
+    border-color: #2f6f56;
+    background: #12352a;
+    color: #8ff0bf;
+  }
+
+  /* التوقيع: أخفت من نص الصفوف */
+  main.file-card::after {
+    color: rgba(233, 237, 241, 0.3);
+  }
+
+  /* العلامة المائية في الوضع الليلي: نسيج خفيف مش شكل */
+  main.file-card {
+    background-color: #0f1113;
+    background-image: url("data:image/svg+xml,%3Csvg opacity='0.016' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%235C913B' d='M35.602 16.28c-2.582-3.761-7.92 1.774-17.662 2.899-3.607.416-6.857 3.428-11.047 3.141-1.718-.118-4.117-5.061-5.913-4.273-.924.406-1.348 1.761-.398 2.779L11.13 33.412s.536.618 2.342.19c.445.131 7.135-2.55 11.003-7.917.926-1.285 2.03-2.355 3.173-3.249 3.711-2.744 7.745-3.7 7.745-3.7.516-.426.637-.879.609-1.272.034-.656-.4-1.184-.4-1.184z'/%3E%3Cpath fill='%23A7D28B' d='M11.476 10.274c-3.783 5.25-10.408 7.737-10.408 7.737-1.236 1.047-.192 2.281-.192 2.281l10.438 12.359s.522.617 2.28.189c0 0 6.625-2.482 10.407-7.732 3.899-5.41 10.93-7.118 10.93-7.118 1.235-1.047.192-2.283.192-2.283L24.685 3.35s-.522-.618-2.28-.192c0 0-7.03 1.704-10.929 7.116z'/%3E%3Ccircle fill='%2377B255' cx='22' cy='14' r='5.5'/%3E%3Cpath fill='%235C913B' d='M12.873 31.929c-.881 0-1.204-.328-1.248-.378L2.216 20.568c-.018-.021-.495-.567-.437-1.261.035-.421.253-.796.647-1.115l.063-.038c.061-.024 6.163-2.532 9.583-7.065l.2.15-.2-.15c3.618-4.796 9.859-6.854 9.921-6.874 1.745-.406 2.316.174 2.377.242l9.285 11.044c.017.018.493.566.435 1.261-.035.42-.253.795-.647 1.114l-.099.049c-.061.015-6.129 1.523-9.644 6.181-3.499 4.64-9.607 7.642-9.668 7.671-.464.11-.846.152-1.159.152zm-.871-.707c.001 0 .452.416 1.865.088.008-.011 6.009-2.962 9.436-7.504 3.437-4.555 9.225-6.182 9.867-6.351.257-.221.399-.466.422-.729.042-.48-.312-.893-.315-.897L23.992 4.784c-.002 0-.45-.415-1.864-.087-.041.014-6.135 2.026-9.656 6.693-3.366 4.461-9.239 6.995-9.758 7.213-.268.225-.414.476-.437.745-.04.476.312.887.315.891l9.41 10.983z'/%3E%3Cpath fill='%23FFAC33' d='M21.276 22.166l-.006 5.94.497.59c.969-.884 1.9-1.878 2.705-2.996.835-1.158 1.805-2.149 2.828-2.986l-.483-.575-5.541.027z'/%3E%3Cpath fill='%23FFE8B6' d='M26.798 22.118L14.292 7.305c-1.016.836-1.992 1.811-2.822 2.964-.811 1.126-1.755 2.117-2.735 2.991l1.462 1.731-.001.001 11.075 13.114c.98-.875 1.913-1.876 2.725-3.003.83-1.152 1.805-2.126 2.82-2.962l-.019-.023h.001z'/%3E%3Cpath fill='%235C913B' d='M14.479 22.555c-1.557-1.844-4.853 1.148-5.793.035-.455-.539-.162-1.238.436-1.742 1.005-.85 1.73-.355 2.185-.74.323-.272.306-.605.114-.834-.446-.527-1.586-.252-2.472.26l-.431-.51c-.269-.318-.745-.359-1.063-.09-.318.27-.358.744-.089 1.062l.446.529c-.677.898-.907 2.09-.106 3.037 1.496 1.77 4.833-1.172 5.883.072.364.432.262 1.256-.504 1.902-1.148.971-2.188.516-2.655.91-.228.191-.269.555-.026.844.387.457 1.62.359 2.805-.379.002.002.002.004.002.006l.487.576c.269.318.746.357 1.064.09.319-.27.358-.746.089-1.064l-.487-.576c-.005-.006-.013-.01-.019-.016.799-.978 1.069-2.267.134-3.372z'/%3E%3Cpath fill='%23E1E8ED' d='M32.456 32.588c.009-.008.019-.014.028-.021.068-.068.121-.146.181-.221.042-.052.089-.102.128-.155.035-.05.064-.101.096-.152 1.42-2.187.49-5.895-2.321-8.707-2.812-2.812-6.521-3.742-8.707-2.321-.052.031-.103.06-.153.096-.053.039-.104.086-.154.127-.074.061-.152.113-.221.182-.009.009-.015.019-.022.028-.011.011-.024.018-.036.03l.006.005c-1 1.062-1.012 2.705-.006 3.712 1.008 1.008 2.65.994 3.713-.006l.011.012c-.021.02-.044.033-.064.053-1.059 1.059-1.084 2.748-.059 3.775 1.026 1.025 2.717 1 3.775-.059.02-.02.033-.043.053-.064l.011.012c-1 1.062-1.013 2.705-.005 3.713 1.007 1.006 2.649.994 3.711-.006l.006.006c.01-.014.018-.027.029-.039z'/%3E%3Cpath fill='%23CCD6DD' d='M21.277 25.231c.906.905 2.321.979 3.37.261.439-.75.565-1.463.565-1.686-2.207 1.646-4.177.009-4.618-.97-.183.846.039 1.75.683 2.395zm7.299 3.84c.298-.419.529-.824.637-1.098-1.405 1.288-4.091.345-4.905-1.698-.358.95-.175 2.044.571 2.79 1.002 1.002 2.634.994 3.697.006zm3.854 3.595l.029-.036c.01-.008.02-.014.028-.022.069-.068.122-.146.181-.22.043-.053.089-.102.128-.156.036-.049.065-.101.097-.152.065-.1.1-.218.155-.324-2.528 1.131-4.415-.788-4.944-1.745-.295.917-.103 1.944.609 2.657 1.006 1.007 2.648.995 3.711-.006l.006.004z'/%3E%3Cpath fill='%23E1E8ED' d='M13.956 12.498l.028-.022c.069-.068.122-.146.181-.22.042-.052.088-.101.127-.155.036-.05.065-.101.097-.152 1.42-2.187.489-5.896-2.322-8.707C9.255.43 5.547-.501 3.36.919c-.051.032-.103.061-.153.097-.054.039-.103.085-.155.127-.074.06-.152.112-.22.181-.009.009-.015.02-.022.028-.011.01-.025.019-.036.03l.005.005c-1 1.062-1.012 2.705-.005 3.712 1.007 1.007 2.65.995 3.712-.005l.011.011c-.021.019-.044.033-.064.053-1.059 1.059-1.084 2.748-.058 3.775 1.026 1.027 2.716 1.001 3.775-.058.02-.02.033-.043.053-.064l.011.011c-1 1.062-1.013 2.705-.005 3.712 1.007 1.007 2.649.995 3.711-.006l.005.006c.011-.011.02-.024.031-.036z'/%3E%3Cpath fill='%23CCD6DD' d='M2.773 5.1c.906.906 2.321.98 3.37.26.439-.75.564-1.462.564-1.685-2.206 1.645-4.177.007-4.617-.972-.183.847.039 1.752.683 2.397zm7.301 3.838c.297-.419.528-.822.635-1.096-1.406 1.288-4.092.344-4.905-1.699-.358.95-.175 2.044.57 2.79 1.004 1.003 2.637.994 3.7.005zm3.851 3.597c.011-.011.02-.024.03-.036l.028-.022c.069-.068.122-.146.181-.22.042-.052.088-.101.127-.155.036-.05.065-.101.097-.152.065-.1.1-.219.155-.325-2.528 1.131-4.415-.787-4.944-1.744-.295.917-.103 1.944.609 2.656 1.007 1.007 2.649.995 3.711-.006l.006.004z'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    background-position: center center;
+    background-size: 62% auto;
+    background-repeat: no-repeat;
   }
 }
