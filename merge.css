@@ -1020,3 +1020,114 @@ html.mz-hide-income .bud-amount:has(> input[aria-label="الدخل الشهري"
   .mz-rep-bar { background: rgba(250, 248, 246, 0.1); }
   .mz-rep-bar > span { background: #4f9d96; }
 }
+
+/* ======================================================================
+   صقل الشكل: اتجاه الأرقام، أعمدة سجل المصروف، وضوح التجاوز، توحيد الأزرار
+   ====================================================================== */
+
+/* ---- 1) الأرقام والنسب: عزل الاتجاه عشان تظهر 9% مش %9 ---- */
+main .bud-pct {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+main .bud-pct .bud-unit {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+main .bud-spend-sum[data-pct]::after {
+  content: attr(data-pct);
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.sph-pct {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 2) سجل المصروف: أعمدة ثابتة (البند | صرفت | فاضل | النسبة) ---- */
+main .bud-spend-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: baseline;
+  column-gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+main .bud-spend-sum .bsp-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+main .bud-spend-sum .bsp-cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+main .bud-spend-sum .bsp-cell bdi {
+  min-width: 4.4em;
+  text-align: end;
+}
+main .bud-spend-sum .bsp-lab {
+  font-size: 11px;
+  opacity: 0.62;
+  min-width: 2.9em;
+  text-align: end;
+}
+main .bud-spend-sum .bsp-over bdi {
+  color: #a82a17;
+  font-weight: 700;
+}
+
+/* ---- 3) البند اللي اتعدى: 0% في الكورة، والزيادة رقم أحمر لوحده ---- */
+.sph-pct.over {
+  color: #ffffff;
+  background: #a82a17;
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+.sph-amt.over,
+.sph-item.sph-over .sph-meta.over {
+  color: #a82a17;
+  font-weight: 700;
+}
+
+/* ---- 4) أزرار "ضيف" بشكل واحد ---- */
+main .bud-add .bud-add-go,
+main .bud-empty {
+  min-height: 44px;
+  border-radius: 12px;
+  font-family: "Tajawal", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+main .bud-add .bud-add-go {
+  padding: 0 16px;
+}
+main .bud-empty {
+  padding: 12px 14px;
+  border: 1.5px dashed rgba(20, 26, 34, 0.3);
+  justify-content: center;
+}
+.sph-add .sph-name {
+  font-family: "Tajawal", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (prefers-color-scheme: dark) {
+  main .bud-spend-sum .bsp-over bdi,
+  .sph-amt.over,
+  .sph-item.sph-over .sph-meta.over {
+    color: #ff8f79;
+  }
+  .sph-pct.over {
+    background: #d9603f;
+    color: #14110e;
+  }
+  main .bud-empty {
+    border-color: rgba(246, 239, 221, 0.32);
+  }
+}

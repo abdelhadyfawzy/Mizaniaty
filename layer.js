@@ -7,6 +7,13 @@
   var WAVE = 'M-100 0 q25 -2.4 50 0 t50 0 t50 0 t50 0 t50 0 t50 0';
 
   function digits(s) { return parseInt(String(s == null ? '' : s).replace(/[^\d]/g, ''), 10) || 0; }
+  // الأرقام اللي بتيجي من data-* ممكن تبقى سالبة (فاضل بالسالب = زيادة)،
+  // فالعلامة لازم تتحفظ قبل ما نقص الأرقام.
+  function signed(v) {
+    var t = String(v == null ? '' : v).replace(/[^\d.\-]/g, '');
+    var n = parseFloat(t);
+    return isNaN(n) ? 0 : n;
+  }
   function fmt(n) { return (Math.round(n) || 0).toLocaleString('en-US'); }
   function mk(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
 
@@ -31,14 +38,19 @@
   }
 
   function ball(i, name, budget, rem, spent) {
-    var fill = budget > 0 ? Math.max(2, Math.min(100, Math.round(rem * 100 / budget))) : 0;
     var over = budget > 0 && spent > budget;
+    // النسبة جوه الكورة = نسبة اللي فاضل. البند اللي اتعدى فاضله صفر،
+    // فالزيادة بتتكتب لوحدها بالرقم وباللون بدل ما تختلط مع "فاضل".
+    var fill = budget > 0 ? (over ? 0 : Math.max(2, Math.min(100, Math.round(rem * 100 / budget)))) : 0;
     var item = mk('div', 'sph-item' + (over ? ' sph-over' : ''));
-    item.appendChild(sphere(fill, i, (-0.4 - i * 1.3).toFixed(1), (-1.1 - i * 0.7).toFixed(1), fill + '%', fill > 74 ? 'light' : 'dark'));
+    var tone = over ? 'over' : (fill > 74 ? 'light' : 'dark');
+    item.appendChild(sphere(fill, i, (-0.4 - i * 1.3).toFixed(1), (-1.1 - i * 0.7).toFixed(1), fill + '%', tone));
     var n = mk('div', 'sph-name'); n.textContent = name; item.appendChild(n);
-    var a = mk('div', 'sph-amt'); a.textContent = fmt(rem); item.appendChild(a);
-    var m = mk('div', 'sph-meta');
-    m.textContent = budget > 0 ? (over ? 'زيادة ' + fmt(spent - budget) : 'من ' + fmt(budget)) : 'مفيش مبلغ';
+    var a = mk('div', 'sph-amt' + (over ? ' over' : ''));
+    a.textContent = over ? fmt(spent - budget) : fmt(rem);
+    item.appendChild(a);
+    var m = mk('div', 'sph-meta' + (over ? ' over' : ''));
+    m.textContent = budget > 0 ? (over ? 'زيادة عن البند' : 'من ' + fmt(budget)) : 'مفيش مبلغ';
     item.appendChild(m);
     return item;
   }
@@ -59,8 +71,8 @@
       var amtIn = r.querySelector('.bud-amount-input');
       var amount = num(r, 'amount');
       if (amount == null) amount = digits(amtIn && amtIn.value);
-      var spent = num(r, 'spent');
-      var rem = num(r, 'remaining');
+      var spent = r.getAttribute('data-spent') == null ? null : signed(r.getAttribute('data-spent'));
+      var rem = r.getAttribute('data-remaining') == null ? null : signed(r.getAttribute('data-remaining'));
       var sp = spends[i];
       if (rem == null) {
         rem = amount;
@@ -188,6 +200,8 @@
 
     markSpendPct();
     ensureLegend(grid);
+    var st = document.querySelector('.bud-split-state');
+    if (st && !st.querySelector('bdi')) isolatePct(st);
 
     var split = sectionOf(document.querySelector('.bud-cat-row'));
     if (!split) return;
@@ -221,7 +235,7 @@
     var wrap = grid.parentNode;
     if (!wrap || wrap.querySelector('.sph-legend')) return;
     var legend = mk('p', 'sph-legend');
-    legend.textContent = 'الكورة بتوضح اللي فاضل من البند، والنسبة جواها نسبة اللي فاضل.';
+    legend.textContent = 'النسبة جوه الكورة نسبة اللي فاضل من البند. لو البند اتعدى، الكورة بتبقى 0% والرقم اللي تحتها يبقى قيمة الزيادة، بالأحمر.';
     wrap.insertBefore(legend, grid);
   }
 
@@ -235,6 +249,30 @@
       var spent = digits(row.getAttribute('data-spent'));
       if (amount > 0) sum.setAttribute('data-pct', Math.round(spent * 100 / amount) + '%');
       else sum.removeAttribute('data-pct');
+    });
+  }
+
+  // نسبة مكتوبة جوه جملة عربية بتطلع معكوسة (%84). بنعزلها لوحدها بالاتجاه الصح.
+  function isolatePct(root) {
+    var re = /(\d[\d.,]*\s?%)/;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var jobs = [], node;
+    while ((node = walker.nextNode())) if (re.test(node.nodeValue)) jobs.push(node);
+    jobs.forEach(function (t) {
+      var parts = t.nodeValue.split(re), frag = document.createDocumentFragment(), hit = false;
+      parts.forEach(function (p) {
+        if (!p) return;
+        if (re.test(p) && /^\s*\d/.test(p)) {
+          hit = true;
+          var b = document.createElement('bdi');
+          b.setAttribute('dir', 'ltr');
+          b.textContent = p.trim();
+          frag.appendChild(b);
+        } else {
+          frag.appendChild(document.createTextNode(p));
+        }
+      });
+      if (hit && t.parentNode) t.parentNode.replaceChild(frag, t);
     });
   }
 
