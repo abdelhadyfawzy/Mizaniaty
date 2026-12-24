@@ -474,6 +474,17 @@
     if (goals.conflict) conflicted = true;
     out.goals = goals.v;
 
+    // المسح بيسب علامة: البند اللي اتشال أو الشهر اللي اتمسح مايرجعوش مع دمج تاني.
+    // الاتحاد مقصود: علامة المسح عمرها ما بتتشال بالدمج، والمسح نفسه هو اللي بيفضل.
+    var lg = L.gone || [], rg = R.gone || [], lmg = L.mgone || [], rmg = R.mgone || [];
+    var lcg = L.cgone || [], rcg = R.cgone || [];
+    out.cgone = lcg.slice();
+    rcg.forEach(function (x) { if (out.cgone.indexOf(x) < 0) out.cgone.push(x); });
+    out.gone = lg.slice();
+    rg.forEach(function (x) { if (out.gone.indexOf(x) < 0) out.gone.push(x); });
+    out.mgone = lmg.slice();
+    rmg.forEach(function (x) { if (out.mgone.indexOf(x) < 0) out.mgone.push(x); });
+
     var lMonths = L.months || [], rMonths = R.months || [], bMonths = (B && B.months) || [];
     function byKey(list, k) { for (var i = 0; i < list.length; i++) if (list[i] && list[i].key === k) return list[i]; return undefined; }
     var keys = [];
@@ -492,6 +503,10 @@
     });
     out.months = months.filter(Boolean);
     if (!out.months.length) out.months = lMonths;
+    if (out.mgone.length) {
+      var keptMonths = out.months.filter(function (m) { return out.mgone.indexOf(m.key) < 0; });
+      if (keptMonths.length) out.months = keptMonths;
+    }
     if (!byKey(out.months, out.active)) out.active = out.months[0].key;
 
     return { state: out, conflicted: conflicted };

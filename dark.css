@@ -302,6 +302,32 @@
   main .bud-months .bud-month-add {
     color: #e9edf1;
   }
+  /* ---------- أدوات الشهر ---------- */
+  main .bud-month-ctl {
+    background: #0f1113;
+  }
+  main .bud-month-ctl .bud-mctl-l {
+    color: rgba(233, 237, 241, 0.45);
+  }
+  main .bud-month-ctl button.bud-mctl {
+    border-color: rgba(233, 237, 241, 0.18);
+    color: rgba(233, 237, 241, 0.66);
+  }
+  main .bud-month-ctl button.bud-mctl.bud-mctl-del {
+    color: #ff8f79;
+    border-color: rgba(255, 143, 121, 0.34);
+  }
+  main .bud-month-ctl button.bud-mctl.is-armed {
+    background: rgba(255, 143, 121, 0.14);
+    border-color: #ff8f79;
+    color: #ffb3a3;
+  }
+  main .bud-month-ctl .bud-mctl-note {
+    color: #ffb3a3;
+  }
+  main li.bud-row[data-id]:not(.bud-cat-row) > .bud-entry-del {
+    color: rgba(233, 237, 241, 0.5);
+  }
   .sph-tab {
     border-color: rgba(233, 237, 241, 0.18);
     color: rgba(233, 237, 241, 0.62);

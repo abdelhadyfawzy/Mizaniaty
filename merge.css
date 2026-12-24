@@ -1330,3 +1330,117 @@ main.file-card::after {
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+/* ==========================================================================
+   أدوات الشهر: تصفير الشهر ومسحه
+   الشهر المفتوح ليه زرارين تحت شريط الشهور. المسح بيطلب تأكيد (الزرار بيبقى
+   "متأكد؟ امسح <الشهر>")، والتصفير كمان. المسح والتصفير بيتحفظوا قبلهم نسخة
+   كاملة، فزرار "رجّع اللي اتمسح" بيرجّع الشهر زي ما كان.
+   ========================================================================== */
+main .bud-month-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: -12px -18px 12px;
+  padding: 0 4px 2px;
+  background: #f6efdd;
+}
+main .bud-month-ctl .bud-mctl-l {
+  font-family: "Tajawal", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(20, 26, 34, 0.45);
+  margin-inline-end: 2px;
+}
+main .bud-month-ctl button.bud-mctl {
+  border: 1.5px solid rgba(20, 26, 34, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(20, 26, 34, 0.62);
+  font-family: "Tajawal", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  height: 29px;
+  padding: 0 10px;
+  line-height: 1;
+  cursor: pointer;
+}
+main .bud-month-ctl button.bud-mctl:active {
+  background: rgba(20, 26, 34, 0.06);
+}
+main .bud-month-ctl button.bud-mctl.bud-mctl-del {
+  color: #a3352f;
+  border-color: rgba(163, 53, 47, 0.32);
+}
+main .bud-month-ctl button.bud-mctl.is-armed {
+  background: #fdecea;
+  border-color: #b3261e;
+  color: #8c1d18;
+  font-weight: 800;
+}
+main .bud-month-ctl .bud-mctl-note {
+  flex: 1 1 100%;
+  margin: 2px 0 0;
+  font-family: "Tajawal", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #8c1d18;
+}
+
+/* اسم البند بقى خانة كتابة: كان في spheres.css بعرض 64px (لأنه كان نص
+   ثابت زمان) — الخانة بتاخد عرض عمودها كله */
+.sph-edit .bud-name-input,
+main .sph-edit .bud-name-input {
+  width: 100%;
+  max-width: 100%;
+  font-size: 13.5px;
+}
+
+/* صف البند: الاسم بقى خانة كتابة زي البنود الثابتة، فبياخد سطره
+   والأرقام (النسبة، المبلغ، المسح) بتنزل تحته — الاسم مايتقصش */
+main li.bud-cat-row {
+  align-items: center;
+  gap: 6px;
+}
+main li.bud-cat-row > .bud-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 0;
+}
+main li.bud-cat-row > .bud-pct,
+main li.bud-cat-row > .bud-amount {
+  flex: 0 0 auto;
+}
+main li.bud-cat-row > .bud-pct .bud-pct-input {
+  width: 34px;
+}
+main li.bud-cat-row > .bud-amount .bud-amount-input {
+  width: 62px;
+}
+
+/* زرار "ضيف بند" بيظهر بس لما الكور مش شغالة (مفيش بنود خالص) */
+body:not(.sph-full) main .bud-chip {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  border: 1.5px dashed rgba(20, 26, 34, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(20, 26, 34, 0.62);
+  font-family: "Tajawal", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* زرار مسح البند الثابت: كان باهت لدرجة إنه مش باين، بقى مقروء */
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-entry-del {
+  color: rgba(20, 26, 34, 0.55);
+}
+main li.bud-row[data-id]:not(.bud-cat-row) > .bud-entry-del:active {
+  color: #a3352f;
+}

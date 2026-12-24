@@ -182,7 +182,8 @@
     try { decorateOnce(); } catch (e) {}
     var cats = readCats();
     var grid = document.getElementById('sph-grid');
-    if (!grid || !cats.length) return;
+    if (!grid) return;
+    if (!cats.length) { grid.textContent = ''; document.body.classList.remove('sph-full'); return; }
     var frag = document.createDocumentFragment();
     cats.forEach(function (c, i) { frag.appendChild(ball(i + 1, c.name, c.amount, c.rem, c.spent)); });
     var add = mk('button', 'sph-item sph-add');
