@@ -1,0 +1,40 @@
+/* أول الشهر — share.css — زرار الشير في شريط الشهور + رسالة "اتنسخ اللينك" */
+main .bud-months .bud-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #141a22;
+  padding: 0 10px;
+  font-weight: 700;
+}
+main .bud-months .bud-share svg { flex: 0 0 auto; }
+main .bud-months .bud-share span { font-size: 11px; line-height: 1; }
+main .bud-months .bud-share:active { background: rgba(20, 26, 34, 0.08); }
+main .bud-months .bud-share:focus-visible { outline: 2px solid #2447d6; outline-offset: 2px; }
+
+#mz-share-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 86px;
+  transform: translate(-50%, 12px);
+  max-width: 86vw;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #141a22;
+  color: #f6efdd;
+  font-family: "Tajawal", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(20, 26, 34, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 60;
+  direction: rtl;
+}
+#mz-share-toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

@@ -13,7 +13,7 @@
    يعرف إن فيه نسخة جديدة.
    ========================================================================== */
 
-const BUILD = 'v15-gh-2026-12-24';
+const BUILD = 'v16-gh-2026-12-27';
 const CACHE = 'mizaniyati-' + BUILD;
 
 const ASSETS = [
@@ -28,6 +28,8 @@ const ASSETS = [
   './lock.css',
   './dark.css',
   './app.js',
+  './share.js',
+  './share.css',
   './layer.js',
   './goals.js',
   './lock.js',
