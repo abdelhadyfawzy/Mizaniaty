@@ -60,3 +60,60 @@ main .mz-extra-total {
     color: rgba(246, 239, 221, 0.62);
   }
 }
+
+/* ---- الإخفاء: نفس عين الراتب بتخفي مبالغ الدخل الإضافي والإجمالي ----
+   الكلاس mz-hide-income بيتحط على html من hide.js، فالعين واحدة للكل
+   والتفضيل واحد ومحفوظ مع بعض. */
+html.mz-hide-income .mz-extra-group .bud-amount > input {
+  -webkit-text-security: disc;
+  letter-spacing: 0.1em;
+}
+
+html.mz-hide-income .mz-extra-sum {
+  -webkit-text-security: disc;
+  letter-spacing: 0.1em;
+}
+
+@supports not (-webkit-text-security: disc) {
+  html.mz-hide-income .mz-extra-group .bud-amount {
+    position: relative;
+  }
+
+  html.mz-hide-income .mz-extra-group .bud-amount > input {
+    color: transparent !important;
+  }
+
+  html.mz-hide-income .mz-extra-group .bud-amount::after {
+    content: "\2022\2022\2022\2022\2022";
+    position: absolute;
+    inset-inline-start: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgba(20, 26, 34, 0.7);
+    pointer-events: none;
+  }
+
+  html.mz-hide-income .mz-extra-sum {
+    color: transparent !important;
+  }
+
+  html.mz-hide-income .mz-extra-sum::after {
+    content: "\2022\2022\2022\2022";
+    color: rgba(20, 26, 34, 0.62);
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  @supports not (-webkit-text-security: disc) {
+    html.mz-hide-income .mz-extra-group .bud-amount::after {
+      color: rgba(246, 239, 221, 0.7);
+    }
+
+    html.mz-hide-income .mz-extra-sum::after {
+      color: rgba(246, 239, 221, 0.62);
+    }
+  }
+}
