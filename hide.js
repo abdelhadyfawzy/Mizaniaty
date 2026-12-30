@@ -14,7 +14,7 @@
   var KEY = 'budget-house-hide-income';
   var SEL = 'input[aria-label="الدخل الشهري"]';
 
-  function on() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function on() { try { return localStorage.getItem(KEY) !== '0'; } catch (e) { return true; } }
   function apply() {
     var root = document.documentElement;
     if (on()) root.classList.add('mz-hide-income');
@@ -51,11 +51,11 @@
     var row = amount && amount.parentNode;
     if (!row) return false;
     var mine = row.querySelector('.mz-eye:not(.mz-vis-eye)');
-    if (mine) { btn = mine; paintBtn(); return true; }
+    if (mine) { mine.classList.add('mz-hide-eye'); btn = mine; paintBtn(); return true; }
 
     btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'mz-eye';
+    btn.className = 'mz-eye mz-hide-eye';
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
