@@ -1288,7 +1288,7 @@ main .bud-spend-sum {
 
 /* العين (عين المشاركة وعين الإخفاء المحلية) بتظهر بس لما يكون في تليفون تاني
    في الغرفة. لما يبقى لوحده على البرنامج مفيش عين على أي سطر. */
-body.mz-alone .mz-eye {
+body.mz-alone .mz-eye:not(.mz-hide-eye) {
   display: none !important;
 }
 
