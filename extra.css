@@ -1,0 +1,62 @@
+/* ==========================================================================
+   أول الشهر — extra.css — قسم الدخل الإضافي (extra.js)
+   بيعيد استخدام كلاسات التطبيق نفسها (file-group / bud-row / bud-input)،
+   فمحتاج بس تنسيق زرار الإضافة وسطر الإجمالي.
+   ========================================================================== */
+
+main .mz-extra-add {
+  margin-top: 10px;
+  display: flex;
+}
+
+main .mz-extra-addbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1.5px dashed rgba(20, 26, 34, 0.28);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+main .mz-extra-addbtn:hover,
+main .mz-extra-addbtn:focus-visible {
+  background: rgba(20, 26, 34, 0.05);
+  border-color: rgba(20, 26, 34, 0.4);
+}
+
+main .mz-extra-addbtn svg {
+  opacity: 0.75;
+}
+
+main .mz-extra-rows:empty {
+  display: none;
+}
+
+main .mz-extra-total {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: rgba(20, 26, 34, 0.62);
+}
+
+@media (prefers-color-scheme: dark) {
+  main .mz-extra-addbtn {
+    border-color: rgba(246, 239, 221, 0.3);
+  }
+
+  main .mz-extra-addbtn:hover,
+  main .mz-extra-addbtn:focus-visible {
+    background: rgba(246, 239, 221, 0.07);
+    border-color: rgba(246, 239, 221, 0.45);
+  }
+
+  main .mz-extra-total {
+    color: rgba(246, 239, 221, 0.62);
+  }
+}
