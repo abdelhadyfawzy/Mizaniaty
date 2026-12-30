@@ -50,15 +50,25 @@
 
   var box = null, rowsUl = null, totalEl = null;
 
+  function paintTotal(sum) {
+    if (!totalEl) return;
+    if (!(sum > 0)) { totalEl.textContent = ''; totalEl.style.display = 'none'; return; }
+    totalEl.textContent = '';
+    totalEl.appendChild(document.createTextNode('إجمالي الدخل الإضافي '));
+    var numEl = document.createElement('bdi');
+    numEl.className = 'mz-extra-sum';
+    numEl.textContent = money(sum);
+    totalEl.appendChild(numEl);
+    totalEl.appendChild(document.createTextNode(' جنيه'));
+    totalEl.style.display = '';
+  }
+
   function renderRows(items) {
     if (!rowsUl) return;
     rowsUl.textContent = '';
     items.forEach(function (it) { rowsUl.appendChild(rowEl(it)); });
     var sum = items.reduce(function (a, x) { return a + num(x && x.amount); }, 0);
-    if (totalEl) {
-      totalEl.textContent = sum > 0 ? 'إجمالي الدخل الإضافي ' + money(sum) + ' جنيه' : '';
-      totalEl.style.display = sum > 0 ? '' : 'none';
-    }
+    paintTotal(sum);
   }
 
   function ensureBox() {
@@ -105,11 +115,7 @@
         try { amountInp.setSelectionRange(pos, pos); } catch (e) { }
       }
       save(list());
-      var sum = list().reduce(function (a, x) { return a + num(x && x.amount); }, 0);
-      if (totalEl) {
-        totalEl.textContent = sum > 0 ? 'إجمالي الدخل الإضافي ' + money(sum) + ' جنيه' : '';
-        totalEl.style.display = sum > 0 ? '' : 'none';
-      }
+      paintTotal(list().reduce(function (a, x) { return a + num(x && x.amount); }, 0));
     });
     amount.appendChild(amountInp);
     amount.appendChild(el('span', 'bud-unit', 'جنيه'));
